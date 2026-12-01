@@ -144,7 +144,7 @@
       min-height: 100vh;
       min-height: 100svh;
       overflow: hidden;
-      padding: 36px 0 62px;
+      padding: 96px 0 42px;
       background:
         radial-gradient(ellipse at 85% 5%, rgba(215, 150, 46, .14), transparent 30rem),
         linear-gradient(135deg, #f3f9fc, #e5f1f7);
@@ -172,20 +172,29 @@
       pointer-events: none;
     }
     .topline {
-      position: relative;
-      z-index: 1;
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 30;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 20px;
-      margin-bottom: 70px;
+      gap: 24px;
+      width: 100%;
+      margin: 0;
+      padding: 14px max(20px, calc((100vw - 1100px) / 2));
+      border-bottom: 1px solid rgba(219, 229, 237, .9);
+      background: rgba(246, 249, 252, .94);
+      box-shadow: 0 4px 18px rgba(18, 50, 75, .06);
+      backdrop-filter: blur(14px);
       color: #43596c;
       font-size: .85rem;
       letter-spacing: .08em;
       text-transform: uppercase;
+      transition: padding .2s ease, box-shadow .2s ease, background .2s ease;
     }
+    .topline.is-compact { padding-top: 8px; padding-bottom: 8px; background: rgba(246, 249, 252, .97); box-shadow: 0 5px 22px rgba(18, 50, 75, .1); }
     .topline .brand { font-weight: 750; color: var(--navy); }
-    .topline nav { display: flex; flex-wrap: wrap; gap: 22px; }
+    .topline nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px 22px; }
     .topline a { text-decoration: none; }
     .topline a:hover { color: #8d5b13; }
     .topline nav a[aria-current="location"] {
@@ -194,6 +203,10 @@
       text-decoration-color: var(--accent);
       text-decoration-thickness: 2px;
       text-underline-offset: 6px;
+    }
+    @media (max-width: 760px) {
+      .topline { gap: 12px; padding-inline: 20px; font-size: .76rem; }
+      .topline nav { gap: 8px 13px; }
     }
     .hero-layout {
       position: relative;
@@ -261,6 +274,7 @@
       justify-content: center;
       margin-top: 0;
       padding: clamp(22px, 4vw, 46px);
+      padding-top: clamp(88px, 10vh, 112px);
       overflow: hidden;
       border: 1px solid #dfe8ef;
       border-radius: 28px;
@@ -380,6 +394,66 @@
     .timeline-item h3, .card h3 { margin: 0 0 3px; font-size: 1.05rem; }
     .meta { margin: 0 0 8px; color: var(--muted); font-size: .88rem; }
     .timeline-item p:last-child, .card p:last-child { margin-bottom: 0; }
+    .education-explorer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .82fr); grid-template-rows: auto auto; gap: 16px 20px; align-items: stretch; }
+    .education-story { grid-column: 1; grid-row: 1; }
+    .education-map-card { grid-column: 2; grid-row: 1; }
+    .education-story, .education-map-card, .education-person-card {
+      min-width: 0;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.94);
+      box-shadow: var(--shadow);
+    }
+    .education-stage-count { margin: 0 0 5px; color: #80530f; font-size: .76rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+    .education-stage-title { margin: 0; font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.3; }
+    .education-stage-meta { margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
+    .education-map-label { margin: 0 0 8px; font-size: .9rem; font-weight: 700; }
+    .education-map { display: block; width: 100%; max-height: 185px; }
+    .map-land { fill: #e8f0f4; stroke: #cbd9e2; stroke-width: 2; stroke-linejoin: round; }
+    .map-texas { display: none; }
+    .education-explorer[data-stage="1"] .map-texas { display: block; }
+    .map-pin { fill: #d7962e; stroke: #fff; stroke-width: 3; }
+    .map-pulse { fill: rgba(215,150,46,.2); transform-box: fill-box; transform-origin: center; animation: map-pulse 1.8s ease-out infinite; }
+    @keyframes map-pulse { from { transform: scale(.55); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
+    .education-map-note { min-height: 2.8em; margin: 4px 0 0; color: var(--muted); font-size: .8rem; }
+    .education-person-card { grid-column: 2; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; overflow: hidden; background: linear-gradient(145deg, #f8fbfd, #edf5f8); }
+    .education-person-copy { align-self: start; }
+    .education-person-copy strong { display: block; font-size: .92rem; }
+    .education-person-copy span { color: var(--muted); font-size: .78rem; }
+    .journey-figure { width: clamp(80px, 11vw, 112px); height: 190px; overflow: visible; }
+    #journeyFigure { transform: scaleY(var(--figure-growth, .72)); transform-box: view-box; transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.2,.7,.25,1); }
+    .journey-head { fill: #eab994; stroke: #805c45; stroke-width: 2; }
+    .journey-hair { fill: #47372f; }
+    .journey-torso { fill: #67a7c4; stroke: #315d73; stroke-width: 2; }
+    .journey-outfit-detail { fill: #f5f8fa; }
+    .journey-pants { fill: #46596c; }
+    .journey-bag { fill: #d7962e; stroke: #80530f; stroke-width: 2; }
+    .journey-blazer { display: none; }
+    .education-explorer[data-stage="1"] .journey-torso { fill: #e2a35a; stroke: #95621f; }
+    .education-explorer[data-stage="2"] .journey-torso { fill: #4a8f79; stroke: #2f6657; }
+    .education-explorer[data-stage="3"] .journey-torso { fill: #657fbd; stroke: #415a91; }
+    .education-explorer[data-stage="4"] .journey-torso { fill: #244665; stroke: #162a3a; }
+    .education-explorer[data-stage="3"] .journey-bag,
+    .education-explorer[data-stage="4"] .journey-bag { display: none; }
+    .education-explorer[data-stage="4"] .journey-blazer { display: block; fill: #244665; stroke: #162a3a; stroke-width: 2; }
+    .education-controls { grid-column: 1; grid-row: 2; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; }
+    .education-controls button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 8px 13px;
+      border: 1px solid #cbd9e2;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--navy);
+      font: inherit;
+      font-weight: 700;
+    }
+    .education-controls button:disabled { opacity: .48; }
+    .education-range-wrap { display: grid; gap: 4px; }
+    .education-range-wrap label { color: var(--muted); font-size: .8rem; font-weight: 650; }
+    .education-range { width: 100%; accent-color: var(--accent); }
+    .education-stage-output { min-width: 50px; color: var(--navy); font-size: .82rem; font-weight: 750; text-align: center; }
     .card p { margin-top: 8px; color: #435569; }
     .tag-list { display: flex; flex-wrap: wrap; gap: 9px; }
     .tag {
@@ -542,18 +616,22 @@
     .scroll-context[hidden] { display: none; }
     .scroll-context-icon { font-size: 1rem; }
     @media (max-width: 760px) {
-      .topline { align-items: flex-start; margin-bottom: 52px; }
-      .topline nav { justify-content: flex-end; gap: 9px 14px; }
       .hero-layout { grid-template-columns: 1fr; }
       .hero-video { width: min(100%, 560px); }
       .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .video-shell { min-height: 180px; }
+      .education-explorer { grid-template-columns: minmax(0, 1fr) minmax(190px, .72fr); gap: 12px; }
+      .education-story, .education-map-card, .education-person-card { padding: 16px; }
+      .journey-figure { height: 165px; }
     }
     @media (max-width: 560px) {
       .wrap { width: min(100% - 28px, 1100px); }
-      .hero { padding: 22px 0 44px; }
-      .topline { display: block; margin-bottom: 44px; }
-      .topline nav { justify-content: flex-start; margin-top: 13px; }
+      .hero { padding: 108px 0 44px; }
+      .topline { display: block; padding: 8px 14px; font-size: .72rem; }
+      .topline .brand { display: block; margin-bottom: 5px; }
+      .topline nav { justify-content: flex-start; flex-wrap: nowrap; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+      .topline nav::-webkit-scrollbar { display: none; }
+      .topline nav a { flex: 0 0 auto; }
       .hero { min-height: 100vh; min-height: 100svh; }
       main { padding-bottom: 32px; }
       .section { min-height: 100vh; min-height: 100svh; margin-top: 0; }
@@ -561,11 +639,17 @@
       .current-role { grid-template-columns: 1fr; padding: 18px; }
       .moeve-logo { min-width: 120px; min-height: 60px; justify-self: start; }
       .card { padding: 18px; }
-      .section { min-height: 0; padding: 22px 18px; border-radius: 22px; }
+      .section { min-height: 0; padding: 82px 18px 22px; border-radius: 22px; }
       .card-scene { right: 0; bottom: 1%; width: min(52vw, 230px); opacity: .07; }
       .hero .card-scene { left: 0; bottom: 2%; width: min(44vw, 190px); }
       .key-settings, .chat-intro { padding-inline: 17px; }
       .video-grid { grid-template-columns: 1fr; }
+      .education-explorer { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .education-story, .education-map-card, .education-person-card, .education-controls { grid-column: 1; grid-row: auto; }
+      .education-person-card { min-height: 150px; }
+      .journey-figure { height: 145px; }
+      .education-controls { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
+      .education-controls button { min-width: 40px; padding-inline: 8px; }
       .key-row { flex-wrap: wrap; }
       .key-row input { flex-basis: 100%; }
       .chat-messages { padding-inline: 17px; }
@@ -577,12 +661,15 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-snap-type: none; }
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .topline { transition: none; }
       .card:hover, .button-link:hover { transform: none; }
       .section.is-visible { animation: none; }
       .scroll-progress span { transition: none; }
       .animated-cursor { display: none !important; }
       .animated-cursor [class*="cursor-"] { animation: none !important; }
       .card-scene, .card-scene * { animation: none !important; }
+      .map-pulse { animation: none !important; }
+      #journeyFigure { transition: none; }
       body.cursor-animation-enabled,
       body.cursor-animation-enabled a,
       body.cursor-animation-enabled button { cursor: var(--section-cursor, auto) !important; }
@@ -598,6 +685,17 @@
   </style>
 </head>
 <body>
+  <div class="topline">
+    <a class="brand" href="#inicio" aria-label="Ir al inicio">DIEGO VELÁZQUEZ-GAZTELU RUIZ</a>
+    <nav aria-label="Navegación principal">
+      <a href="#inicio">Elevator pitch</a>
+      <a href="#perfil">Perfil</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#formacion">Formación</a>
+      <a href="#disponibilidad">MOEVE</a>
+      <a href="#assistant">Asistente IA</a>
+    </nav>
+  </div>
   <header class="hero" id="inicio">
     <svg class="card-scene" viewBox="0 0 360 240" aria-hidden="true" focusable="false">
       <g class="scene-orbit">
@@ -612,17 +710,6 @@
       </g>
     </svg>
     <div class="wrap">
-      <div class="topline">
-        <a class="brand" href="#inicio" aria-label="Ir al inicio">DIEGO VELÁZQUEZ-GAZTELU RUIZ</a>
-        <nav aria-label="Navegación principal">
-          <a href="#inicio">Elevator pitch</a>
-          <a href="#perfil">Perfil</a>
-          <a href="#experiencia">Experiencia</a>
-          <a href="#formacion">Formación</a>
-          <a href="#disponibilidad">MOEVE</a>
-          <a href="#assistant">Asistente IA</a>
-        </nav>
-      </div>
       <div class="hero-layout">
         <div class="hero-content">
           <p class="eyebrow">Digital Business · Data Science</p>
@@ -740,12 +827,62 @@
         <path class="scene-line" d="M44 210h270" stroke-dasharray="5 13"/>
       </svg>
       <div class="section-heading"><p><span class="section-icon" aria-hidden="true">🎓</span>04 · Estudios</p><h2>Formación académica</h2></div>
-      <div class="card timeline">
-        <article class="timeline-item"><h3>Doble grado en Digital Business con Data Science</h3><p class="meta">ESIC University · septiembre de 2022 – actualidad</p></article>
-        <article class="timeline-item"><h3>Formación, 200 horas</h3><p class="meta">Centro Aero-Formación NELSO · junio – septiembre de 2022</p></article>
-        <article class="timeline-item"><h3>Vermont Academy en el Liceo Europeo</h3><p class="meta">noviembre de 2021 – junio de 2022</p></article>
-        <article class="timeline-item"><h3>Panhandle High School</h3><p class="meta">Texas, Estados Unidos · septiembre de 2019 – junio de 2020</p></article>
-        <article class="timeline-item"><h3>Educación Primaria y Secundaria</h3><p class="meta">Santa Joaquina de Vedruna FEC</p></article>
+      <div class="education-explorer" id="educationExplorer" data-stage="0">
+        <div class="education-story">
+          <p class="education-stage-count" id="educationStageCount" aria-live="polite">Etapa 1 de 5</p>
+          <h3 class="education-stage-title" id="educationStageTitle">Educación Primaria y Secundaria</h3>
+          <p class="education-stage-meta" id="educationStageMeta">Santa Joaquina de Vedruna FEC · fechas no especificadas</p>
+          <p class="meta" id="educationStageDescription">Mi primera etapa educativa. La localidad y las fechas no aparecen en la información disponible.</p>
+        </div>
+        <div class="education-controls">
+          <button type="button" id="educationPrevious" aria-label="Etapa educativa anterior">←</button>
+          <div class="education-range-wrap">
+            <label for="educationStageRange">Mueve el control para recorrer las etapas</label>
+            <input class="education-range" id="educationStageRange" type="range" min="0" max="4" value="0" step="1" aria-describedby="educationStageDescription">
+          </div>
+          <button type="button" id="educationNext" aria-label="Etapa educativa siguiente">→</button>
+          <output class="education-stage-output" id="educationStageOutput" for="educationStageRange">1 / 5</output>
+        </div>
+        <div class="education-map-card">
+          <p class="education-map-label">Recorrido formativo · mapa esquemático</p>
+          <svg class="education-map" viewBox="0 0 360 190" role="img" aria-labelledby="educationMapTitle educationMapDescription">
+            <title id="educationMapTitle">Mapa esquemático de las etapas formativas</title>
+            <desc id="educationMapDescription">Solo se representa con una ubicación concreta Texas, Estados Unidos, durante la etapa de Panhandle High School. Las localidades de los demás centros no están especificadas.</desc>
+            <path class="map-land" d="m27 48 22-20 41-9 29 12 13 25-12 15-2 17-17 8-7 22-16 5-7-17-18-8-10-24-20-4zm61 77 19 3 10 18-9 28-12-5-3-19-13-10z"/>
+            <path class="map-land" d="m166 43 14-9 12 5 8-8 20 4 8 13-9 9-17-3-9 10-18-5zm17 29 20 3 15 18-7 24-12 18-12-8-6-21-10-17z"/>
+            <path class="map-land" d="m222 42 23-19 35 5 14 14 32 4 12 17-16 12-24-7-14 14-23-8-19 10-12-15-22 1-12-13z"/>
+            <path class="map-land" d="m287 121 18-8 19 9 8 19-17 10-21-8z"/>
+            <g class="map-texas" aria-hidden="true">
+              <circle class="map-pulse" cx="105" cy="96" r="13"/>
+              <circle class="map-pin" cx="105" cy="96" r="7"/>
+              <text x="116" y="101" fill="#12324b" font-size="12" font-weight="700">Texas</text>
+            </g>
+            <text x="25" y="181" fill="#516578" font-size="10">Norteamérica</text>
+            <text x="218" y="181" fill="#516578" font-size="10">Europa / otros destinos no ubicados</text>
+          </svg>
+          <p class="education-map-note" id="educationMapNote">Localidad no especificada en la información disponible.</p>
+        </div>
+        <div class="education-person-card">
+          <div class="education-person-copy">
+            <strong>Mi recorrido</strong>
+            <span id="educationPersonDescription">Ilustración simbólica: etapa escolar inicial.</span>
+          </div>
+          <svg class="journey-figure" viewBox="0 0 100 180" role="img" aria-labelledby="journeyFigureTitle journeyFigureDescription">
+            <title id="journeyFigureTitle">Ilustración del crecimiento durante las etapas educativas</title>
+            <desc id="journeyFigureDescription">Personaje ilustrado que aumenta de estatura y cambia de ropa según la etapa seleccionada. No es una representación fotográfica.</desc>
+            <path d="M10 172h80" fill="none" stroke="#cbd9e2" stroke-width="3" stroke-linecap="round"/>
+            <g id="journeyFigure">
+              <circle class="journey-head" cx="50" cy="30" r="16"/>
+              <path class="journey-hair" d="M34 28c1-16 30-22 34 1-7-7-13-8-20-6-5 2-9 5-14 5z"/>
+              <path class="journey-torso" d="M35 52q15-9 30 0l8 49H27z"/>
+              <path class="journey-outfit-detail" d="m44 51 6 8 6-8-3 28h-6z"/>
+              <path class="journey-blazer" d="m35 52 15 10-9 39H27l8-49zm30 0L50 62l9 39h14z"/>
+              <path class="journey-pants" d="M27 100h23v54l-9 17H28l7-21zm23 0h23l-5 50 8 21H61l-11-17z"/>
+              <path class="journey-bag" d="M22 66h11v28H22a5 5 0 0 1-5-5V71a5 5 0 0 1 5-5zm2 6v16"/>
+              <path d="M34 169h10m17 0h11" fill="none" stroke="#12324b" stroke-width="5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
       </div>
     </section>
 
@@ -1055,6 +1192,95 @@ Actualmente trabajando en MOEVE Trading, S.A.U., en prácticas de desarrollo de 
         if (status) status.textContent = `No se pudo cargar ${shell.dataset.video}. Comprueba que está publicado en el repositorio.`;
       });
     });
+
+    const stickyHeader = document.querySelector(".topline");
+    let headerCompact = false;
+    window.addEventListener("scroll", () => {
+      const shouldCompact = window.scrollY > 40;
+      if (shouldCompact === headerCompact) return;
+      headerCompact = shouldCompact;
+      stickyHeader?.classList.toggle("is-compact", shouldCompact);
+    }, { passive: true });
+
+    const educationStages = [
+      {
+        title: "Educación Primaria y Secundaria",
+        meta: "Santa Joaquina de Vedruna FEC · fechas no especificadas",
+        description: "La localidad y las fechas de esta etapa no aparecen en la información disponible.",
+        location: "Localidad no especificada en la información disponible.",
+        person: "Ilustración simbólica: etapa escolar inicial.",
+        growth: ".68"
+      },
+      {
+        title: "Panhandle High School",
+        meta: "Texas, Estados Unidos · septiembre de 2019 – junio de 2020",
+        description: "Etapa de estudios en Panhandle High School, en Texas, Estados Unidos.",
+        location: "Texas, Estados Unidos · ubicación señalada a nivel regional.",
+        person: "Ilustración simbólica: etapa escolar en el extranjero.",
+        growth: ".76"
+      },
+      {
+        title: "Vermont Academy en el Liceo Europeo",
+        meta: "Noviembre de 2021 – junio de 2022",
+        description: "Vermont Academy en el Liceo Europeo. La localidad no está especificada en la información disponible.",
+        location: "Localidad del centro no especificada en la información disponible.",
+        person: "Ilustración simbólica: etapa académica intermedia.",
+        growth: ".84"
+      },
+      {
+        title: "Centro Aero-Formación NELSO",
+        meta: "Junio – septiembre de 2022 · formación de 200 horas",
+        description: "Formación de 200 horas en Centro Aero-Formación NELSO. La localidad no está especificada.",
+        location: "Localidad del centro no especificada en la información disponible.",
+        person: "Ilustración simbólica: etapa de formación especializada.",
+        growth: ".92"
+      },
+      {
+        title: "Doble grado en Digital Business con Data Science",
+        meta: "ESIC University · septiembre de 2022 – actualidad",
+        description: "Doble grado en Digital Business con Data Science en ESIC University. La localidad del campus no está especificada aquí.",
+        location: "Campus de ESIC University: localidad no especificada en la información disponible.",
+        person: "Ilustración simbólica: etapa universitaria actual.",
+        growth: "1"
+      }
+    ];
+    const educationExplorer = document.getElementById("educationExplorer");
+    if (educationExplorer) {
+      const stageRange = document.getElementById("educationStageRange");
+      const stageCount = document.getElementById("educationStageCount");
+      const stageTitle = document.getElementById("educationStageTitle");
+      const stageMeta = document.getElementById("educationStageMeta");
+      const stageDescription = document.getElementById("educationStageDescription");
+      const mapNote = document.getElementById("educationMapNote");
+      const personDescription = document.getElementById("educationPersonDescription");
+      const figure = document.getElementById("journeyFigure");
+      const stageOutput = document.getElementById("educationStageOutput");
+      const previousButton = document.getElementById("educationPrevious");
+      const nextButton = document.getElementById("educationNext");
+
+      function showEducationStage(rawIndex) {
+        const index = Math.max(0, Math.min(educationStages.length - 1, Number(rawIndex)));
+        const stage = educationStages[index];
+        educationExplorer.dataset.stage = String(index);
+        stageRange.value = String(index);
+        stageRange.setAttribute("aria-valuetext", `Etapa ${index + 1} de ${educationStages.length}: ${stage.title}`);
+        stageCount.textContent = `Etapa ${index + 1} de ${educationStages.length}`;
+        stageTitle.textContent = stage.title;
+        stageMeta.textContent = stage.meta;
+        stageDescription.textContent = stage.description;
+        mapNote.textContent = stage.location;
+        personDescription.textContent = stage.person;
+        stageOutput.textContent = `${index + 1} / ${educationStages.length}`;
+        figure.style.setProperty("--figure-growth", stage.growth);
+        previousButton.disabled = index === 0;
+        nextButton.disabled = index === educationStages.length - 1;
+      }
+
+      stageRange.addEventListener("input", () => showEducationStage(stageRange.value));
+      previousButton.addEventListener("click", () => showEducationStage(Number(stageRange.value) - 1));
+      nextButton.addEventListener("click", () => showEducationStage(Number(stageRange.value) + 1));
+      showEducationStage(stageRange.value);
+    }
 
     const scrollContext = document.getElementById("scrollContext");
     const scrollContextIcon = document.getElementById("scrollContextIcon");
