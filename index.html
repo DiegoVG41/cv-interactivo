@@ -425,18 +425,33 @@
     #journeyFigure { transform: scaleY(var(--figure-growth, .72)); transform-box: view-box; transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.2,.7,.25,1); }
     .journey-head { fill: #eab994; stroke: #805c45; stroke-width: 2; }
     .journey-hair { fill: #47372f; }
-    .journey-torso { fill: #67a7c4; stroke: #315d73; stroke-width: 2; }
-    .journey-outfit-detail { fill: #f5f8fa; }
     .journey-pants { fill: #46596c; }
-    .journey-bag { fill: #d7962e; stroke: #80530f; stroke-width: 2; }
-    .journey-blazer { display: none; }
-    .education-explorer[data-stage="1"] .journey-torso { fill: #e2a35a; stroke: #95621f; }
-    .education-explorer[data-stage="2"] .journey-torso { fill: #4a8f79; stroke: #2f6657; }
-    .education-explorer[data-stage="3"] .journey-torso { fill: #657fbd; stroke: #415a91; }
-    .education-explorer[data-stage="4"] .journey-torso { fill: #244665; stroke: #162a3a; }
-    .education-explorer[data-stage="3"] .journey-bag,
-    .education-explorer[data-stage="4"] .journey-bag { display: none; }
-    .education-explorer[data-stage="4"] .journey-blazer { display: block; fill: #244665; stroke: #162a3a; stroke-width: 2; }
+    .journey-outfit { display: none; }
+    .education-explorer[data-stage="0"] .journey-outfit--school { display: inline; }
+    .education-explorer[data-stage="1"] .journey-outfit--travel,
+    .education-explorer[data-stage="2"] .journey-outfit--academy,
+    .education-explorer[data-stage="3"] .journey-outfit--technical,
+    .education-explorer[data-stage="4"] .journey-outfit--university { display: inline; }
+    .journey-clothes { stroke-width: 2; stroke-linejoin: round; }
+    .journey-school-shirt { fill: #67a7c4; stroke: #315d73; }
+    .journey-school-detail { fill: #f5f8fa; }
+    .journey-school-bag { fill: #d7962e; stroke: #80530f; stroke-width: 2; }
+    .journey-travel-jacket { fill: #d88b45; stroke: #8d572d; }
+    .journey-travel-trim { fill: #f8dca8; }
+    .journey-travel-strap { fill: none; stroke: #534b43; stroke-width: 5; stroke-linecap: round; }
+    .journey-travel-bag { fill: #556b5c; stroke: #33493c; stroke-width: 2; }
+    .journey-academy-sweater { fill: #4a8f79; stroke: #2f6657; }
+    .journey-academy-stripe { fill: none; stroke: #f3e7c5; stroke-width: 4; }
+    .journey-technical-jacket { fill: #657fbd; stroke: #415a91; }
+    .journey-technical-detail { fill: none; stroke: #eaf1f8; stroke-width: 2; }
+    .journey-university-shirt { fill: #f5f8fa; stroke: #9baab4; }
+    .journey-university-blazer { fill: #244665; stroke: #162a3a; }
+    .journey-university-detail { fill: #d7962e; stroke: #80530f; stroke-width: 1.5; }
+    .education-explorer[data-stage="0"] .journey-pants { fill: #46596c; }
+    .education-explorer[data-stage="1"] .journey-pants { fill: #5a5147; }
+    .education-explorer[data-stage="2"] .journey-pants { fill: #365b51; }
+    .education-explorer[data-stage="3"] .journey-pants { fill: #455677; }
+    .education-explorer[data-stage="4"] .journey-pants { fill: #263d52; }
     .education-controls { grid-column: 1; grid-row: 2; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; }
     .education-controls button {
       min-width: 44px;
@@ -869,16 +884,40 @@
           </div>
           <svg class="journey-figure" viewBox="0 0 100 180" role="img" aria-labelledby="journeyFigureTitle journeyFigureDescription">
             <title id="journeyFigureTitle">Ilustración del crecimiento durante las etapas educativas</title>
-            <desc id="journeyFigureDescription">Personaje ilustrado que aumenta de estatura y cambia de ropa según la etapa seleccionada. No es una representación fotográfica.</desc>
+            <desc id="journeyFigureDescription">Personaje ilustrado que aumenta de estatura y muestra atuendos simbólicos distintos según la etapa seleccionada. La ropa no representa vestimenta real de la persona.</desc>
             <path d="M10 172h80" fill="none" stroke="#cbd9e2" stroke-width="3" stroke-linecap="round"/>
             <g id="journeyFigure">
               <circle class="journey-head" cx="50" cy="30" r="16"/>
               <path class="journey-hair" d="M34 28c1-16 30-22 34 1-7-7-13-8-20-6-5 2-9 5-14 5z"/>
-              <path class="journey-torso" d="M35 52q15-9 30 0l8 49H27z"/>
-              <path class="journey-outfit-detail" d="m44 51 6 8 6-8-3 28h-6z"/>
-              <path class="journey-blazer" d="m35 52 15 10-9 39H27l8-49zm30 0L50 62l9 39h14z"/>
               <path class="journey-pants" d="M27 100h23v54l-9 17H28l7-21zm23 0h23l-5 50 8 21H61l-11-17z"/>
-              <path class="journey-bag" d="M22 66h11v28H22a5 5 0 0 1-5-5V71a5 5 0 0 1 5-5zm2 6v16"/>
+              <g class="journey-outfit journey-outfit--school" aria-hidden="true">
+                <path class="journey-school-bag" d="M30 62q-12 0-12 11v19q0 4 5 4h8V66m-7 11v14"/>
+                <path class="journey-clothes journey-school-shirt" d="m39 51-7 4-6 17 10 4 4-9-3 33h26l-3-33 4 9 10-4-6-17-7-4q-11 9-22 0z"/>
+                <path class="journey-school-detail" d="m43 52 7 8 7-8-4 23h-6z"/>
+              </g>
+              <g class="journey-outfit journey-outfit--travel" aria-hidden="true">
+                <path class="journey-clothes journey-travel-jacket" d="m39 51-8 5-5 17 10 4 4-9-3 33h26l-3-33 4 9 10-4-5-17-8-5q-11 8-22 0z"/>
+                <path class="journey-travel-trim" d="m41 52 9 9 9-9-4 20h-10z"/>
+                <path class="journey-travel-strap" d="m37 58 22 39"/>
+                <path class="journey-travel-bag" d="M57 83h15v16H57z"/>
+                <path d="M61 83v-3h7v3" fill="none" stroke="#33493c" stroke-width="2"/>
+              </g>
+              <g class="journey-outfit journey-outfit--academy" aria-hidden="true">
+                <path class="journey-clothes journey-academy-sweater" d="m39 51-8 5-5 17 10 4 4-9-3 33h26l-3-33 4 9 10-4-5-17-8-5q-11 8-22 0z"/>
+                <path d="m43 52 7 8 7-8-4 13h-6z" fill="#f3e7c5" stroke="#2f6657" stroke-width="1.5"/>
+                <path class="journey-academy-stripe" d="M31 87h38m-40 7h42"/>
+              </g>
+              <g class="journey-outfit journey-outfit--technical" aria-hidden="true">
+                <path class="journey-clothes journey-technical-jacket" d="m39 51-9 5-5 17 10 4 4-9-3 33h28l-3-33 4 9 10-4-5-17-9-5q-11 8-22 0z"/>
+                <path class="journey-technical-detail" d="M50 61v39m-12-9h9m4 0h9"/>
+                <path d="M38 81h10v8H38zm14 0h10v8H52z" fill="#526ca6" stroke="#eaf1f8" stroke-width="1.5"/>
+              </g>
+              <g class="journey-outfit journey-outfit--university" aria-hidden="true">
+                <path class="journey-clothes journey-university-shirt" d="m39 51-8 5-5 17 10 4 4-9-3 33h26l-3-33 4 9 10-4-5-17-9-5q-11 8-22 0z"/>
+                <path class="journey-university-detail" d="m44 52 6 7 6-7-3 12-3 4-3-4z"/>
+                <path class="journey-clothes journey-university-blazer" d="m37 53 13 9-9 39H27l7-44zm26 0-13 9 9 39h14l-7-44z"/>
+                <path d="m37 55 13 8 13-8-5 17-8-8-8 8z" fill="#f5f8fa" stroke="#162a3a" stroke-width="1.5"/>
+              </g>
               <path d="M34 169h10m17 0h11" fill="none" stroke="#12324b" stroke-width="5" stroke-linecap="round"/>
             </g>
           </svg>
@@ -1208,7 +1247,7 @@ Actualmente trabajando en MOEVE Trading, S.A.U., en prácticas de desarrollo de 
         meta: "Santa Joaquina de Vedruna FEC · fechas no especificadas",
         description: "La localidad y las fechas de esta etapa no aparecen en la información disponible.",
         location: "Localidad no especificada en la información disponible.",
-        person: "Ilustración simbólica: etapa escolar inicial.",
+        person: "Figura simbólica con camiseta informal y mochila; no representa ropa real.",
         growth: ".68"
       },
       {
@@ -1216,7 +1255,7 @@ Actualmente trabajando en MOEVE Trading, S.A.U., en prácticas de desarrollo de 
         meta: "Texas, Estados Unidos · septiembre de 2019 – junio de 2020",
         description: "Etapa de estudios en Panhandle High School, en Texas, Estados Unidos.",
         location: "Texas, Estados Unidos · ubicación señalada a nivel regional.",
-        person: "Ilustración simbólica: etapa escolar en el extranjero.",
+        person: "Figura simbólica con chaqueta y bandolera de viaje; no representa ropa real.",
         growth: ".76"
       },
       {
@@ -1224,7 +1263,7 @@ Actualmente trabajando en MOEVE Trading, S.A.U., en prácticas de desarrollo de 
         meta: "Noviembre de 2021 – junio de 2022",
         description: "Vermont Academy en el Liceo Europeo. La localidad no está especificada en la información disponible.",
         location: "Localidad del centro no especificada en la información disponible.",
-        person: "Ilustración simbólica: etapa académica intermedia.",
+        person: "Figura simbólica con jersey de ribetes académicos; no representa ropa real.",
         growth: ".84"
       },
       {
@@ -1232,7 +1271,7 @@ Actualmente trabajando en MOEVE Trading, S.A.U., en prácticas de desarrollo de 
         meta: "Junio – septiembre de 2022 · formación de 200 horas",
         description: "Formación de 200 horas en Centro Aero-Formación NELSO. La localidad no está especificada.",
         location: "Localidad del centro no especificada en la información disponible.",
-        person: "Ilustración simbólica: etapa de formación especializada.",
+        person: "Figura simbólica con chaqueta técnica ilustrativa, no es un uniforme real.",
         growth: ".92"
       },
       {
@@ -1240,7 +1279,7 @@ Actualmente trabajando en MOEVE Trading, S.A.U., en prácticas de desarrollo de 
         meta: "ESIC University · septiembre de 2022 – actualidad",
         description: "Doble grado en Digital Business con Data Science en ESIC University. La localidad del campus no está especificada aquí.",
         location: "Campus de ESIC University: localidad no especificada en la información disponible.",
-        person: "Ilustración simbólica: etapa universitaria actual.",
+        person: "Figura simbólica con americana y camisa; no representa ropa real.",
         growth: "1"
       }
     ];
