@@ -7,17 +7,17 @@ Correo: dvelazquezgaztelu@gmail.com
 Teléfono: +34 606 113 113
 LinkedIn: https://www.linkedin.com/in/diego-vel%C3%A1zquez-gaztelu-ruiz-53655a292
 Credly: https://www.credly.com/users/diego-velazquez-gaztelu-ruiz.9d282656
-Ciudad y GitHub: no indicados en la información de origen.
+Ciudad de residencia y GitHub: no indicados en la información de origen. Las ubicaciones formativas indicadas son Madrid, salvo Panhandle High School, en Texas, Estados Unidos.
 
 SOBRE MÍ
 Actualmente curso un doble grado en Digital Business con Data Science en ESIC University. He estudiado en centros españoles y estadounidenses y realicé un intercambio estudiantil de un año en Texas en 2019. Disfruto aprendiendo mediante proyectos y trabajando en grupo. Me interesan los sistemas de negocio y la tecnología.
 
 FORMACIÓN ACADÉMICA
-- ESIC University: Doble Grado en Digital Business con Data Science, septiembre de 2022–actualidad.
-- Centro Aero-Formación NELSO: 200 horas de formación, junio–septiembre de 2022.
-- Vermont Academy en el Liceo Europeo, noviembre de 2021–junio de 2022.
+- ESIC University, Madrid: Doble Grado en Digital Business con Data Science, septiembre de 2022–actualidad.
+- Centro Aero-Formación NELSO, Madrid: 200 horas de formación, junio–septiembre de 2022.
+- Vermont Academy en el Liceo Europeo, Madrid, noviembre de 2021–junio de 2022.
 - Panhandle High School, Texas, Estados Unidos, septiembre de 2019–junio de 2020.
-- Santa Joaquina de Vedruna FEC: Educación Primaria y Secundaria.
+- Santa Joaquina de Vedruna FEC, Madrid: Educación Primaria y Secundaria.
 - Asignaturas concretas: no indicadas en la información de origen.
 
 EXPERIENCIA LABORAL
@@ -28,7 +28,7 @@ EXPERIENCIA LABORAL
 - El currículum no especifica lenguajes, programas, herramientas ni responsabilidades adicionales para estos puestos.
 
 ACTIVIDADES EXTRACURRICULARES Y LIDERAZGO
-- Jugador del equipo de fútbol americano Royal Oak Knights desde junio de 2018; subcampeón de España.
+- Jugador del equipo de fútbol americano Royal Oaks Knights desde junio de 2018; subcampeón de España.
 - Árbitro solidario en torneos contra el cáncer de mama.
 - Supervisor de partidos infantiles de fútbol americano para participantes de 10–16 años.
 - Miembro del Consejo Estudiantil del Liceo Europeo, noviembre de 2021–junio de 2022: organización y ejecución de una carrera de obstáculos para el Día de la Tierra.
@@ -58,4 +58,4 @@ DISPONIBILIDAD
 Actualmente trabajando en MOEVE Trading, S.A.U., en prácticas de desarrollo de negocio en Marine Fuel Solutions (MFS), en Madrid. Inicio: 27 de octubre de 2026. Contrato de prácticas de seis meses con posibilidad de ampliación; presencial, de 8:00 a 15:00.
 
 INSTRUCCIONES PARA EL ASISTENTE
-Responde de forma profesional, educada, clara y concisa basándote exclusivamente en los datos anteriores. No inventes información ni presentes certificaciones como experiencia laboral. Si preguntan por lenguajes, proyectos técnicos, herramientas usadas en el trabajo, ciudad o GitHub, indica que no constan. Para preguntas fuera del perfil, recomienda contactar con Diego en su correo o LinkedIn.
+Responde de forma profesional, educada, clara y concisa basándote exclusivamente en los datos anteriores. No inventes información ni presentes certificaciones como experiencia laboral. Si preguntan por lenguajes, proyectos técnicos, herramientas usadas en el trabajo, ciudad de residencia o GitHub, indica que no constan. Para preguntas fuera del perfil, recomienda contactar con Diego en su correo o LinkedIn.

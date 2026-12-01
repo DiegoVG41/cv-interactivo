@@ -411,16 +411,17 @@
     .education-map-label { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 1rem; font-weight: 750; }
     .education-map-label::before { content: ""; width: 10px; height: 10px; flex: none; border: 3px solid #fff; border-radius: 50%; background: #d7962e; box-shadow: 0 0 0 2px #b97810; }
     .education-map-intro { margin: 0 0 8px; color: var(--muted); font-size: .84rem; }
-    .education-map { display: block; width: 100%; height: auto; max-height: 420px; }
+    .education-map { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; overflow: hidden; border: 1px solid #bfd5df; border-radius: 18px; background: #e7f2f6; }
     .map-water { fill: url(#mapWater); stroke: #bfd5df; stroke-width: 2; }
     .map-grid { fill: none; stroke: #c6dce5; stroke-width: 1.2; stroke-dasharray: 4 9; opacity: .8; }
     .map-land { fill: url(#mapLand); stroke: #7295a6; stroke-width: 2.6; stroke-linejoin: round; }
-    .map-region-label { fill: #587386; font-size: 15px; font-weight: 700; letter-spacing: 1px; }
-    .map-texas { display: none; }
+    .map-region-label { display: none; }
+    .map-texas, .map-madrid { display: none; }
     .education-explorer[data-stage="1"] .map-texas { display: block; }
-    .map-pin { fill: #d7962e; stroke: #fff; stroke-width: 4; filter: drop-shadow(0 3px 4px rgba(27,54,72,.25)); }
+    .education-explorer:not([data-stage="1"]) .map-madrid { display: block; }
+    .map-pin { fill: #d7962e; stroke: #fff; stroke-width: 2.5; filter: drop-shadow(0 3px 4px rgba(27,54,72,.25)); }
     .map-pulse { fill: rgba(215,150,46,.18); stroke: #d7962e; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: map-pulse 1.8s ease-out infinite; }
-    .map-pin-label { fill: #17364b; font-size: 19px; font-weight: 800; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+    .map-pin-label { fill: #17364b; font-size: 11px; font-weight: 800; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
     @keyframes map-pulse { from { transform: scale(.55); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
     .education-map-note { min-height: 1.4em; margin: 6px 0 0; color: #35556a; font-size: .86rem; font-weight: 600; }
     .education-map-stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; gap: 4px; margin: 12px 0 0; padding: 0; list-style: none; }
@@ -465,7 +466,7 @@
     .journey-arm-skin { fill: #eab994; stroke: #805c45; stroke-width: 1.2; stroke-linejoin: round; }
     .journey-hand { fill: #eab994; stroke: #805c45; stroke-width: 1.2; }
     .journey-pants { fill: #46596c; stroke: #263d52; stroke-width: 1.7; stroke-linejoin: round; }
-    .journey-pants-detail { fill: none; stroke: #a9bac6; stroke-width: 1.2; stroke-linecap: round; opacity: .75; }
+    .journey-pants-detail { fill: none; stroke: #a9bac6; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
     .journey-shoe { stroke-width: 1.5; stroke-linejoin: round; }
     .journey-shoes--school .journey-shoe { fill: #fffaf3; stroke: #52697a; }
     .journey-shoes--travel .journey-shoe { fill: #766047; stroke: #483a2d; }
@@ -494,6 +495,14 @@
     .journey-university-shirt { fill: #f5f8fa; stroke: #9baab4; }
     .journey-university-blazer { fill: #244665; stroke: #162a3a; }
     .journey-university-detail { fill: #d7962e; stroke: #80530f; stroke-width: 1.3; }
+    .leadership-emblem { display: flex; align-items: center; gap: 14px; min-height: 82px; margin: 14px 0 10px; padding: 10px 12px; border: 1px solid #e1e9ee; border-radius: 14px; background: linear-gradient(135deg, #f8fbfd, #edf5f8); }
+    .leadership-logo-link { display: grid; flex: 0 1 270px; place-items: center; width: min(100%, 270px); height: 66px; padding: 7px; border-radius: 10px; background: #fff; }
+    .leadership-logo-link:focus-visible { outline: 3px solid #d7962e; outline-offset: 3px; }
+    .leadership-logo-link img { display: block; max-width: 100%; max-height: 52px; object-fit: contain; }
+    .leadership-emblem--team .leadership-logo-link { flex: 0 0 72px; width: 72px; height: 72px; }
+    .leadership-emblem--team .leadership-logo-link img { width: 58px; height: 58px; }
+    .leadership-emblem figcaption { min-width: 0; color: var(--muted); font-size: .78rem; line-height: 1.45; }
+    .leadership-emblem figcaption a { color: #174e70; font-weight: 700; text-underline-offset: 2px; }
     .education-explorer[data-stage="0"] .journey-pants { fill: #46596c; }
     .education-explorer[data-stage="1"] .journey-pants { fill: #5a5147; }
     .education-explorer[data-stage="2"] .journey-pants { fill: #365b51; }
@@ -710,7 +719,8 @@
       .education-story, .education-map-card, .education-person-card, .education-controls { grid-column: 1; grid-row: auto; }
       .education-person-card { min-height: 150px; }
       .journey-figure { width: 122px; height: 179px; }
-      .education-map { min-height: 200px; }
+      .education-map { min-height: 0; }
+      .leadership-emblem { align-items: flex-start; flex-wrap: wrap; }
       .map-region-label { display: none; }
       .education-map-stage-label { font-size: .68rem; }
       .education-map-stage-number { width: 32px; height: 32px; }
@@ -731,6 +741,7 @@
       .topline { transition: none; }
       .card:hover, .button-link:hover { transform: none; }
       .section.is-visible { animation: none; }
+      .map-pulse { animation: none; }
       .scroll-progress span { transition: none; }
       .animated-cursor { display: none !important; }
       .animated-cursor [class*="cursor-"] { animation: none !important; }
@@ -898,15 +909,15 @@
         <div class="education-story">
           <p class="education-stage-count" id="educationStageCount" aria-live="polite">Etapa 1 de 5</p>
           <h3 class="education-stage-title" id="educationStageTitle">Educación Primaria y Secundaria</h3>
-          <p class="education-stage-meta" id="educationStageMeta">Santa Joaquina de Vedruna FEC · fechas no especificadas</p>
-          <p class="meta" id="educationStageDescription">Mi primera etapa educativa. La localidad y las fechas no aparecen en la información disponible.</p>
+          <p class="education-stage-meta" id="educationStageMeta">Santa Joaquina de Vedruna FEC · Madrid · fechas no especificadas</p>
+          <p class="meta" id="educationStageDescription">Educación Primaria y Secundaria en Madrid. Las fechas específicas no aparecen en la información disponible.</p>
         </div>
         <div class="education-map-card">
-          <p class="education-map-label">Mapa interactivo · único lugar geográfico indicado: Texas</p>
-          <p class="education-map-intro">La ruta inferior ordena las etapas; no asigna ubicaciones a los centros sin localidad confirmada.</p>
-          <svg class="education-map" viewBox="0 0 720 360" role="img" aria-labelledby="educationMapTitle educationMapDescription">
+          <p class="education-map-label">Mapa interactivo · vista regional de la etapa</p>
+          <p class="education-map-intro">La vista se acerca a la región indicada para la etapa seleccionada. El mapa es esquemático y no muestra direcciones.</p>
+          <svg class="education-map" viewBox="240 52 240 120" role="img" aria-labelledby="educationMapTitle educationMapDescription">
             <title id="educationMapTitle">Mapa esquemático de las etapas formativas</title>
-            <desc id="educationMapDescription">Mapa ilustrativo, no a escala. El único marcador geográfico se sitúa de forma regional en Texas durante Panhandle High School. Las otras etapas aparecen en la secuencia temporal y no se asignan a puntos del mapa porque sus localidades no están confirmadas.</desc>
+            <desc id="educationMapDescription">Mapa esquemático, no a escala. La etapa seleccionada se muestra mediante una aproximación regional de Madrid, España; no representa una dirección exacta.</desc>
             <defs>
               <linearGradient id="mapWater" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stop-color="#f4fbfd"/>
@@ -931,13 +942,18 @@
             <text class="map-region-label" x="378" y="215">ÁFRICA</text>
             <text class="map-region-label" x="514" y="148">ASIA</text>
             <text class="map-region-label" x="581" y="292">OCEANÍA</text>
+            <g class="map-madrid" aria-hidden="true">
+              <circle class="map-pulse" cx="360" cy="112" r="9"/>
+              <circle class="map-pin" cx="360" cy="112" r="4.5"/>
+              <text class="map-pin-label" x="369" y="108">MADRID</text>
+            </g>
             <g class="map-texas" aria-hidden="true">
-              <circle class="map-pulse" cx="199" cy="158" r="19"/>
-              <path class="map-pin" d="M199 142c-10 0-17 7-17 16 0 12 17 28 17 28s17-16 17-28c0-9-7-16-17-16zm0 22a6 6 0 1 1 0-12 6 6 0 0 1 0 12z"/>
-              <text class="map-pin-label" x="224" y="164">TEXAS · EE. UU.</text>
+              <circle class="map-pulse" cx="199" cy="158" r="9"/>
+              <circle class="map-pin" cx="199" cy="158" r="4.5"/>
+              <text class="map-pin-label" x="209" y="154">TEXAS · EE. UU.</text>
             </g>
           </svg>
-          <p class="education-map-note" id="educationMapNote">Localidad no especificada en la información disponible.</p>
+          <p class="education-map-note" id="educationMapNote">Madrid, España · vista regional ampliada; sin dirección exacta.</p>
           <ol class="education-map-stages" aria-label="Etapas cronológicas del recorrido educativo">
             <li><button class="education-map-stage" type="button" data-education-stage="0" aria-label="Seleccionar etapa 1: Educación Primaria y Secundaria"><span class="education-map-stage-number">01</span><span class="education-map-stage-label">Primaria / Secundaria</span></button></li>
             <li><button class="education-map-stage" type="button" data-education-stage="1" aria-label="Seleccionar etapa 2: Panhandle High School"><span class="education-map-stage-number">02</span><span class="education-map-stage-label">Panhandle High School</span></button></li>
@@ -958,8 +974,8 @@
             <g id="journeyFigure">
               <path class="journey-neck" d="M68 51h14v19H68z"/>
               <path class="journey-arm-skin" d="M57 68q-8 1-11 10l-9 31q-2 7 4 10l5 2q5 1 7-6l8-27 8-11zm36 0q8 1 11 10l9 31q2 7-4 10l-5 2q-5 1-7-6l-8-27-8-11z"/>
-              <path class="journey-pants" d="M51 131h48l4 50-5 15H81l-6-34-6 34H51l4-15-8-30-4 30 4 15H30l-5-15 6-50z"/>
-              <path class="journey-pants-detail" d="M75 136v22m-17 19-2 13m26-13 3 13m-45-39 4 7m50-7 4 7"/>
+              <path class="journey-pants" d="M51 131h48v9H51zm1 6h21l-3 56H50l-5-18zm25 0h21l-4 38-5 18H75z"/>
+              <path class="journey-pants-detail" d="M52 139h46m-25 5-2 41m6-41 2 32"/>
               <path class="journey-ear" d="M56 35q-8-3-8 5t9 7m36-12q8-3 8 5t-9 7"/>
               <ellipse class="journey-face" cx="75" cy="35" rx="19" ry="22"/>
               <ellipse class="journey-eye-white" cx="68" cy="37" rx="4" ry="3"/>
@@ -1050,24 +1066,29 @@
               <path class="journey-hand" d="M40 118q-5 0-6 5l1 5q1 4 5 3l5-3-1-8zm70 0q5 0 6 5l-1 5q-1 4-5 3l-5-3 1-8z"/>
               <path d="M36 124v4m4-3v4m66-4v4m4-5v4" fill="none" stroke="#805c45" stroke-width="1.2" stroke-linecap="round"/>
               <g class="journey-shoes journey-shoes--school" aria-hidden="true">
-                <path class="journey-shoe" d="M32 193h19l7 8q2 5-5 5H30q-5 0-3-5l2-5zm49 0h18l8 8q3 5-5 5H79q-4 0-3-5z"/>
-                <path class="journey-shoe-detail" d="m38 197 8 2m-5-4 8 2m39 2 8 2m-4-5 7 2"/>
+                <path class="journey-shoe" d="M47 191h22v7l6 4q2 4-4 4H45q-4 0-3-4l4-7z"/>
+                <path class="journey-shoe" d="M76 191h20v7l8 4q2 4-4 4H75q-4 0-3-4l4-7z"/>
+                <path class="journey-shoe-detail" d="m51 197 10 2m21-2 10 2"/>
               </g>
               <g class="journey-shoes journey-shoes--travel" aria-hidden="true">
-                <path class="journey-shoe" d="M33 184h15l3 9 7 8q2 5-5 5H30q-5 0-3-5l3-7zm49 0h15l2 9 8 8q3 5-5 5H79q-4 0-3-5l4-7z"/>
-                <path d="M32 190h18m34 0h16" fill="none" stroke="#c9aa7d" stroke-width="2"/>
+                <path class="journey-shoe" d="M47 191h22v7l6 4q2 4-4 4H45q-4 0-3-4l4-7z"/>
+                <path class="journey-shoe" d="M76 191h20v7l8 4q2 4-4 4H75q-4 0-3-4l4-7z"/>
+                <path d="M50 196h16m13 0h16" fill="none" stroke="#c9aa7d" stroke-width="2"/>
               </g>
               <g class="journey-shoes journey-shoes--academy" aria-hidden="true">
-                <path class="journey-shoe" d="M32 193h20l6 8q1 5-5 5H29q-5 0-3-5l2-5zm49 0h19l8 8q2 5-5 5H79q-4 0-3-5z"/>
-                <path d="M38 198h9m39 0h9" fill="none" stroke="#d8c99f" stroke-width="2"/>
+                <path class="journey-shoe" d="M47 191h22v7l6 4q2 4-4 4H45q-4 0-3-4l4-7z"/>
+                <path class="journey-shoe" d="M76 191h20v7l8 4q2 4-4 4H75q-4 0-3-4l4-7z"/>
+                <path d="M51 197h10m21 0h10" fill="none" stroke="#d8c99f" stroke-width="2"/>
               </g>
               <g class="journey-shoes journey-shoes--technical" aria-hidden="true">
-                <path class="journey-shoe" d="M32 184h16l3 9 7 8q2 5-5 5H29q-5 0-3-5l3-7zm50 0h15l2 9 8 8q3 5-5 5H79q-4 0-3-5z"/>
-                <path d="M29 202h29m19 0h31" fill="none" stroke="#d9e3ed" stroke-width="2"/>
+                <path class="journey-shoe" d="M47 191h22v7l6 4q2 4-4 4H45q-4 0-3-4l4-7z"/>
+                <path class="journey-shoe" d="M76 191h20v7l8 4q2 4-4 4H75q-4 0-3-4l4-7z"/>
+                <path d="M44 202h31m0 0h29" fill="none" stroke="#d9e3ed" stroke-width="2"/>
               </g>
               <g class="journey-shoes journey-shoes--university" aria-hidden="true">
-                <path class="journey-shoe" d="M32 193h20l6 8q1 5-5 5H29q-5 0-3-5l2-5zm49 0h20l8 8q2 5-5 5H79q-4 0-3-5z"/>
-                <path d="M36 197h10m40 0h10" fill="none" stroke="#a9bac6" stroke-width="1.4"/>
+                <path class="journey-shoe" d="M47 191h22v7l6 4q2 4-4 4H45q-4 0-3-4l4-7z"/>
+                <path class="journey-shoe" d="M76 191h20v7l8 4q2 4-4 4H75q-4 0-3-4l4-7z"/>
+                <path d="M51 197h10m21 0h10" fill="none" stroke="#a9bac6" stroke-width="1.4"/>
               </g>
             </g>
           </svg>
@@ -1099,11 +1120,23 @@
         <article class="card">
           <h3>Consejo Estudiantil · carrera de obstáculos</h3>
           <p class="meta">Liceo Europeo · noviembre de 2021 – junio de 2022</p>
+          <figure class="leadership-emblem">
+            <a class="leadership-logo-link" href="https://liceo-europeo.es/" aria-label="Visitar la web oficial de Liceo Europeo">
+              <img src="assets/liceo-europeo-logo.png" alt="Logotipo oficial de Liceo Europeo" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Identidad del centro · <a href="https://liceo-europeo.es/">web oficial</a></figcaption>
+          </figure>
           <p>Participé en la organización y ejecución de una carrera de obstáculos para el Día de la Tierra.</p>
         </article>
         <article class="card">
-          <h3>Royal Oak Knights</h3>
+          <h3>Royal Oaks Knights</h3>
           <p class="meta">Jugador de fútbol americano · junio de 2018 – actualidad</p>
+          <figure class="leadership-emblem leadership-emblem--team">
+            <a class="leadership-logo-link" href="https://royaloaksknights.wixsite.com/-rok" aria-label="Visitar la web de Royal Oaks Knights">
+              <img src="assets/royal-oaks-knights-logo.png" alt="Escudo de Royal Oaks Knights" loading="lazy" decoding="async">
+            </a>
+            <figcaption>Escudo publicado por la <a href="https://www.fefa.es/">Federación Española de Fútbol Americano</a> · <a href="https://royaloaksknights.wixsite.com/-rok">web del equipo</a></figcaption>
+          </figure>
           <p>Subcampeón de España de fútbol americano.</p>
         </article>
       </div>
@@ -1275,14 +1308,14 @@ Titular: Estudiante de Doble Grado en Digital Business con Data Science en ESIC 
 Contacto: dvelazquezgaztelu@gmail.com; +34 606 113 113.
 LinkedIn: https://www.linkedin.com/in/diego-vel%C3%A1zquez-gaztelu-ruiz-53655a292
 Credly: https://www.credly.com/users/diego-velazquez-gaztelu-ruiz.9d282656
-Ciudad, GitHub y asignaturas concretas: no constan en la información proporcionada.
+Ciudad de residencia, GitHub y asignaturas concretas: no constan en la información proporcionada. Las ubicaciones formativas indicadas son Madrid, salvo Panhandle High School, en Texas, Estados Unidos.
 
 FORMACIÓN
-- ESIC University: Doble Grado en Digital Business con Data Science, septiembre de 2022–actualidad.
-- Centro Aero-Formación NELSO: 200 horas de formación, junio–septiembre de 2022.
-- Vermont Academy en el Liceo Europeo, noviembre de 2021–junio de 2022.
+- ESIC University, Madrid: Doble Grado en Digital Business con Data Science, septiembre de 2022–actualidad.
+- Centro Aero-Formación NELSO, Madrid: 200 horas de formación, junio–septiembre de 2022.
+- Vermont Academy en el Liceo Europeo, Madrid, noviembre de 2021–junio de 2022.
 - Panhandle High School, Texas, Estados Unidos, septiembre de 2019–junio de 2020 (intercambio estudiantil).
-- Santa Joaquina de Vedruna FEC: Educación Primaria y Secundaria.
+- Santa Joaquina de Vedruna FEC, Madrid: Educación Primaria y Secundaria.
 
 EXPERIENCIA LABORAL
 - Prácticas en desarrollo de negocio en Marine Fuel Solutions (MFS), MOEVE Trading, S.A.U., Madrid; inicio: 27 de octubre de 2026. Contrato de prácticas de seis meses, con posibilidad de ampliación. Modalidad presencial, horario de 8:00 a 15:00.
@@ -1291,7 +1324,7 @@ EXPERIENCIA LABORAL
 - Administrador de facturas en una empresa constructora, marzo–octubre de 2023. No se indican herramientas ni funciones adicionales.
 
 ACTIVIDADES Y LIDERAZGO
-- Jugador del equipo de fútbol americano Royal Oak Knights desde junio de 2018; subcampeón de España.
+- Jugador del equipo de fútbol americano Royal Oaks Knights desde junio de 2018; subcampeón de España.
 - Árbitro solidario en torneos contra el cáncer de mama.
 - Supervisor de partidos infantiles para participantes de 10–16 años.
 - Miembro del Consejo Estudiantil del Liceo Europeo, noviembre de 2021–junio de 2022; organizó y ejecutó una carrera de obstáculos para el Día de la Tierra.
@@ -1403,9 +1436,11 @@ Actualmente trabajando en MOEVE Trading, S.A.U., en prácticas de desarrollo de 
     const educationStages = [
       {
         title: "Educación Primaria y Secundaria",
-        meta: "Santa Joaquina de Vedruna FEC · fechas no especificadas",
-        description: "La localidad y las fechas de esta etapa no aparecen en la información disponible.",
-        location: "Localidad no especificada en la información disponible.",
+        meta: "Santa Joaquina de Vedruna FEC · Madrid · fechas no especificadas",
+        description: "Educación Primaria y Secundaria en Madrid. Las fechas específicas no aparecen en la información disponible.",
+        location: "Madrid, España · vista regional ampliada; sin dirección exacta.",
+        mapRegion: "Madrid, España",
+        mapViewBox: [240, 52, 240, 120],
         person: "Figura simbólica con camiseta informal y mochila; no representa ropa real.",
         growth: ".68"
       },
@@ -1413,31 +1448,39 @@ Actualmente trabajando en MOEVE Trading, S.A.U., en prácticas de desarrollo de 
         title: "Panhandle High School",
         meta: "Texas, Estados Unidos · septiembre de 2019 – junio de 2020",
         description: "Etapa de estudios en Panhandle High School, en Texas, Estados Unidos.",
-        location: "Texas, Estados Unidos · ubicación señalada a nivel regional.",
+        location: "Texas, Estados Unidos · vista regional ampliada; sin dirección exacta.",
+        mapRegion: "Texas, Estados Unidos",
+        mapViewBox: [80, 98, 240, 120],
         person: "Figura simbólica con chaqueta y bandolera de viaje; no representa ropa real.",
         growth: ".76"
       },
       {
         title: "Vermont Academy en el Liceo Europeo",
-        meta: "Noviembre de 2021 – junio de 2022",
-        description: "Vermont Academy en el Liceo Europeo. La localidad no está especificada en la información disponible.",
-        location: "Localidad del centro no especificada en la información disponible.",
+        meta: "Liceo Europeo · Madrid · noviembre de 2021 – junio de 2022",
+        description: "Vermont Academy en el Liceo Europeo, Madrid.",
+        location: "Madrid, España · vista regional ampliada; sin dirección exacta.",
+        mapRegion: "Madrid, España",
+        mapViewBox: [240, 52, 240, 120],
         person: "Figura simbólica con jersey de ribetes académicos; no representa ropa real.",
         growth: ".84"
       },
       {
         title: "Centro Aero-Formación NELSO",
-        meta: "Junio – septiembre de 2022 · formación de 200 horas",
-        description: "Formación de 200 horas en Centro Aero-Formación NELSO. La localidad no está especificada.",
-        location: "Localidad del centro no especificada en la información disponible.",
+        meta: "Madrid · junio – septiembre de 2022 · formación de 200 horas",
+        description: "Formación de 200 horas en Centro Aero-Formación NELSO, Madrid.",
+        location: "Madrid, España · vista regional ampliada; sin dirección exacta.",
+        mapRegion: "Madrid, España",
+        mapViewBox: [240, 52, 240, 120],
         person: "Figura simbólica con chaqueta técnica ilustrativa, no es un uniforme real.",
         growth: ".92"
       },
       {
         title: "Doble grado en Digital Business con Data Science",
-        meta: "ESIC University · septiembre de 2022 – actualidad",
-        description: "Doble grado en Digital Business con Data Science en ESIC University. La localidad del campus no está especificada aquí.",
-        location: "Campus de ESIC University: localidad no especificada en la información disponible.",
+        meta: "ESIC University · Madrid · septiembre de 2022 – actualidad",
+        description: "Doble grado en Digital Business con Data Science en ESIC University, Madrid.",
+        location: "Madrid, España · vista regional ampliada; sin dirección exacta.",
+        mapRegion: "Madrid, España",
+        mapViewBox: [240, 52, 240, 120],
         person: "Figura simbólica con americana y camisa; no representa ropa real.",
         growth: "1"
       }
@@ -1450,12 +1493,42 @@ Actualmente trabajando en MOEVE Trading, S.A.U., en prácticas de desarrollo de 
       const stageMeta = document.getElementById("educationStageMeta");
       const stageDescription = document.getElementById("educationStageDescription");
       const mapNote = document.getElementById("educationMapNote");
+      const mapDescription = document.getElementById("educationMapDescription");
+      const educationMap = educationExplorer.querySelector(".education-map");
       const personDescription = document.getElementById("educationPersonDescription");
       const figure = document.getElementById("journeyFigure");
       const stageOutput = document.getElementById("educationStageOutput");
       const previousButton = document.getElementById("educationPrevious");
       const nextButton = document.getElementById("educationNext");
       const mapStageButtons = [...educationExplorer.querySelectorAll("[data-education-stage]")];
+      let mapAnimationFrame = 0;
+
+      function focusEducationMap(targetViewBox) {
+        if (mapAnimationFrame) cancelAnimationFrame(mapAnimationFrame);
+        const startViewBox = educationMap.getAttribute("viewBox").trim().split(/\s+/).map(Number);
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion || startViewBox.every((value, index) => value === targetViewBox[index])) {
+          educationMap.setAttribute("viewBox", targetViewBox.join(" "));
+          mapAnimationFrame = 0;
+          return;
+        }
+
+        const startTime = performance.now();
+        const duration = 550;
+        function animateMap(now) {
+          const progress = Math.min(1, (now - startTime) / duration);
+          const eased = progress < 0.5
+            ? 4 * progress ** 3
+            : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+          const currentViewBox = targetViewBox.map((value, index) =>
+            startViewBox[index] + (value - startViewBox[index]) * eased
+          );
+          educationMap.setAttribute("viewBox", currentViewBox.join(" "));
+          if (progress < 1) mapAnimationFrame = requestAnimationFrame(animateMap);
+          else mapAnimationFrame = 0;
+        }
+        mapAnimationFrame = requestAnimationFrame(animateMap);
+      }
 
       function showEducationStage(rawIndex) {
         const index = Math.max(0, Math.min(educationStages.length - 1, Number(rawIndex)));
@@ -1468,6 +1541,8 @@ Actualmente trabajando en MOEVE Trading, S.A.U., en prácticas de desarrollo de 
         stageMeta.textContent = stage.meta;
         stageDescription.textContent = stage.description;
         mapNote.textContent = stage.location;
+        mapDescription.textContent = `Mapa esquemático, no a escala. Vista regional ampliada para ${stage.mapRegion}; no representa una dirección exacta.`;
+        focusEducationMap(stage.mapViewBox);
         personDescription.textContent = stage.person;
         stageOutput.textContent = `${index + 1} / ${educationStages.length}`;
         figure.style.setProperty("--figure-growth", stage.growth);
