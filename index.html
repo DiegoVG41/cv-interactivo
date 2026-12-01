@@ -394,9 +394,9 @@
     .timeline-item h3, .card h3 { margin: 0 0 3px; font-size: 1.05rem; }
     .meta { margin: 0 0 8px; color: var(--muted); font-size: .88rem; }
     .timeline-item p:last-child, .card p:last-child { margin-bottom: 0; }
-    .education-explorer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, .82fr); grid-template-rows: auto auto; gap: 16px 20px; align-items: stretch; }
-    .education-story { grid-column: 1; grid-row: 1; }
-    .education-map-card { grid-column: 2; grid-row: 1; }
+    .education-explorer { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: auto auto auto; gap: 16px 20px; align-items: stretch; }
+    .education-story { grid-column: 1; grid-row: 2; }
+    .education-map-card { grid-column: 1 / -1; grid-row: 1; }
     .education-story, .education-map-card, .education-person-card {
       min-width: 0;
       padding: 20px;
@@ -408,24 +408,71 @@
     .education-stage-count { margin: 0 0 5px; color: #80530f; font-size: .76rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
     .education-stage-title { margin: 0; font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.3; }
     .education-stage-meta { margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
-    .education-map-label { margin: 0 0 8px; font-size: .9rem; font-weight: 700; }
-    .education-map { display: block; width: 100%; max-height: 185px; }
-    .map-land { fill: #e8f0f4; stroke: #cbd9e2; stroke-width: 2; stroke-linejoin: round; }
+    .education-map-label { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 1rem; font-weight: 750; }
+    .education-map-label::before { content: ""; width: 10px; height: 10px; flex: none; border: 3px solid #fff; border-radius: 50%; background: #d7962e; box-shadow: 0 0 0 2px #b97810; }
+    .education-map-intro { margin: 0 0 8px; color: var(--muted); font-size: .84rem; }
+    .education-map { display: block; width: 100%; height: auto; max-height: 420px; }
+    .map-water { fill: url(#mapWater); stroke: #bfd5df; stroke-width: 2; }
+    .map-grid { fill: none; stroke: #c6dce5; stroke-width: 1.2; stroke-dasharray: 4 9; opacity: .8; }
+    .map-land { fill: url(#mapLand); stroke: #7295a6; stroke-width: 2.6; stroke-linejoin: round; }
+    .map-region-label { fill: #587386; font-size: 15px; font-weight: 700; letter-spacing: 1px; }
     .map-texas { display: none; }
     .education-explorer[data-stage="1"] .map-texas { display: block; }
-    .map-pin { fill: #d7962e; stroke: #fff; stroke-width: 3; }
-    .map-pulse { fill: rgba(215,150,46,.2); transform-box: fill-box; transform-origin: center; animation: map-pulse 1.8s ease-out infinite; }
+    .map-pin { fill: #d7962e; stroke: #fff; stroke-width: 4; filter: drop-shadow(0 3px 4px rgba(27,54,72,.25)); }
+    .map-pulse { fill: rgba(215,150,46,.18); stroke: #d7962e; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: map-pulse 1.8s ease-out infinite; }
+    .map-pin-label { fill: #17364b; font-size: 19px; font-weight: 800; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
     @keyframes map-pulse { from { transform: scale(.55); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
-    .education-map-note { min-height: 2.8em; margin: 4px 0 0; color: var(--muted); font-size: .8rem; }
+    .education-map-note { min-height: 1.4em; margin: 6px 0 0; color: #35556a; font-size: .86rem; font-weight: 600; }
+    .education-map-stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; gap: 4px; margin: 12px 0 0; padding: 0; list-style: none; }
+    .education-map-stages::before { content: ""; position: absolute; z-index: 0; top: 17px; right: 9%; left: 9%; height: 3px; border-radius: 4px; background: #c4d9e2; }
+    .education-map-stages li { min-width: 0; }
+    .education-map-stage { position: relative; z-index: 1; display: grid; justify-items: center; gap: 7px; width: 100%; min-height: 74px; padding: 0 4px; border: 0; border-radius: 10px; background: transparent; color: #3e586c; font: inherit; text-align: center; cursor: pointer; }
+    .education-map-stage:focus-visible { outline: 3px solid #d7962e; outline-offset: 3px; }
+    .education-map-stage-number { display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid #a9c1ce; border-radius: 50%; background: #f7fbfd; color: #35556a; font-size: .78rem; font-weight: 800; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
+    .education-map-stage[aria-current="step"] .education-map-stage-number { transform: scale(1.08); border-color: #9c6414; background: #d7962e; color: #172f40; box-shadow: 0 0 0 4px rgba(215,150,46,.17); }
+    .education-map-stage-label { max-width: 150px; color: #39566a; font-size: .78rem; font-weight: 650; line-height: 1.25; }
+    .education-map-stage[aria-current="step"] .education-map-stage-label { color: #17364b; font-weight: 800; }
     .education-person-card { grid-column: 2; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; overflow: hidden; background: linear-gradient(145deg, #f8fbfd, #edf5f8); }
     .education-person-copy { align-self: start; }
     .education-person-copy strong { display: block; font-size: .92rem; }
     .education-person-copy span { color: var(--muted); font-size: .78rem; }
-    .journey-figure { width: clamp(80px, 11vw, 112px); height: 190px; overflow: visible; }
+    .journey-figure { width: clamp(124px, 12vw, 150px); height: 220px; overflow: visible; flex: none; }
     #journeyFigure { transform: scaleY(var(--figure-growth, .72)); transform-box: view-box; transform-origin: 50% 100%; transition: transform .45s cubic-bezier(.2,.7,.25,1); }
-    .journey-head { fill: #eab994; stroke: #805c45; stroke-width: 2; }
-    .journey-hair { fill: #47372f; }
-    .journey-pants { fill: #46596c; }
+    .journey-ear, .journey-face { fill: #eab994; stroke: #805c45; stroke-width: 1.6; }
+    .journey-neck, .journey-arm-skin, .journey-hand { fill: #eab994; stroke: #805c45; stroke-width: 1.3; }
+    .journey-hair-variant, .journey-shoes, .journey-expression { display: none; }
+    .education-explorer[data-stage="0"] .journey-hair--school,
+    .education-explorer[data-stage="1"] .journey-hair--travel,
+    .education-explorer[data-stage="2"] .journey-hair--academy,
+    .education-explorer[data-stage="3"] .journey-hair--technical,
+    .education-explorer[data-stage="4"] .journey-hair--university,
+    .education-explorer[data-stage="0"] .journey-shoes--school,
+    .education-explorer[data-stage="1"] .journey-shoes--travel,
+    .education-explorer[data-stage="2"] .journey-shoes--academy,
+    .education-explorer[data-stage="3"] .journey-shoes--technical,
+    .education-explorer[data-stage="4"] .journey-shoes--university { display: inline; }
+    .education-explorer[data-stage="0"] .journey-expression--school,
+    .education-explorer[data-stage="1"] .journey-expression--travel,
+    .education-explorer[data-stage="2"] .journey-expression--academy,
+    .education-explorer[data-stage="3"] .journey-expression--technical,
+    .education-explorer[data-stage="4"] .journey-expression--university { display: inline; }
+    .journey-hair { fill: #47372f; stroke: #342820; stroke-width: 1.4; stroke-linejoin: round; }
+    .journey-hair-detail { fill: none; stroke: #8b6a53; stroke-width: 1.4; stroke-linecap: round; }
+    .journey-eye-white { fill: #fffaf3; }
+    .journey-pupil { fill: #342820; }
+    .journey-face-detail { fill: none; stroke: #805c45; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+    .journey-cheek { fill: #d98e79; opacity: .48; }
+    .journey-arm-skin { fill: #eab994; stroke: #805c45; stroke-width: 1.2; stroke-linejoin: round; }
+    .journey-hand { fill: #eab994; stroke: #805c45; stroke-width: 1.2; }
+    .journey-pants { fill: #46596c; stroke: #263d52; stroke-width: 1.7; stroke-linejoin: round; }
+    .journey-pants-detail { fill: none; stroke: #a9bac6; stroke-width: 1.2; stroke-linecap: round; opacity: .75; }
+    .journey-shoe { stroke-width: 1.5; stroke-linejoin: round; }
+    .journey-shoes--school .journey-shoe { fill: #fffaf3; stroke: #52697a; }
+    .journey-shoes--travel .journey-shoe { fill: #766047; stroke: #483a2d; }
+    .journey-shoes--academy .journey-shoe { fill: #3d514d; stroke: #253a35; }
+    .journey-shoes--technical .journey-shoe { fill: #394b6c; stroke: #25344f; }
+    .journey-shoes--university .journey-shoe { fill: #263d52; stroke: #162a3a; }
+    .journey-shoe-detail { fill: none; stroke: #dce5eb; stroke-width: 1.2; stroke-linecap: round; }
     .journey-outfit { display: none; }
     .education-explorer[data-stage="0"] .journey-outfit--school { display: inline; }
     .education-explorer[data-stage="1"] .journey-outfit--travel,
@@ -434,25 +481,25 @@
     .education-explorer[data-stage="4"] .journey-outfit--university { display: inline; }
     .journey-clothes { stroke-width: 2; stroke-linejoin: round; }
     .journey-school-shirt { fill: #67a7c4; stroke: #315d73; }
-    .journey-school-detail { fill: #f5f8fa; }
-    .journey-school-bag { fill: #d7962e; stroke: #80530f; stroke-width: 2; }
+    .journey-school-detail { fill: #f5f8fa; stroke: #315d73; stroke-width: 1.2; }
+    .journey-school-bag { fill: #d7962e; stroke: #80530f; stroke-width: 1.8; }
     .journey-travel-jacket { fill: #d88b45; stroke: #8d572d; }
-    .journey-travel-trim { fill: #f8dca8; }
-    .journey-travel-strap { fill: none; stroke: #534b43; stroke-width: 5; stroke-linecap: round; }
-    .journey-travel-bag { fill: #556b5c; stroke: #33493c; stroke-width: 2; }
+    .journey-travel-trim { fill: #f8dca8; stroke: #8d572d; stroke-width: 1.1; }
+    .journey-travel-strap { fill: none; stroke: #534b43; stroke-width: 4; stroke-linecap: round; }
+    .journey-travel-bag { fill: #556b5c; stroke: #33493c; stroke-width: 1.8; }
     .journey-academy-sweater { fill: #4a8f79; stroke: #2f6657; }
-    .journey-academy-stripe { fill: none; stroke: #f3e7c5; stroke-width: 4; }
+    .journey-academy-stripe { fill: none; stroke: #f3e7c5; stroke-width: 2.5; }
     .journey-technical-jacket { fill: #657fbd; stroke: #415a91; }
-    .journey-technical-detail { fill: none; stroke: #eaf1f8; stroke-width: 2; }
+    .journey-technical-detail { fill: none; stroke: #eaf1f8; stroke-width: 1.6; }
     .journey-university-shirt { fill: #f5f8fa; stroke: #9baab4; }
     .journey-university-blazer { fill: #244665; stroke: #162a3a; }
-    .journey-university-detail { fill: #d7962e; stroke: #80530f; stroke-width: 1.5; }
+    .journey-university-detail { fill: #d7962e; stroke: #80530f; stroke-width: 1.3; }
     .education-explorer[data-stage="0"] .journey-pants { fill: #46596c; }
     .education-explorer[data-stage="1"] .journey-pants { fill: #5a5147; }
     .education-explorer[data-stage="2"] .journey-pants { fill: #365b51; }
     .education-explorer[data-stage="3"] .journey-pants { fill: #455677; }
     .education-explorer[data-stage="4"] .journey-pants { fill: #263d52; }
-    .education-controls { grid-column: 1; grid-row: 2; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; }
+    .education-controls { grid-column: 1 / -1; grid-row: 3; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; }
     .education-controls button {
       min-width: 44px;
       min-height: 44px;
@@ -637,7 +684,7 @@
       .video-shell { min-height: 180px; }
       .education-explorer { grid-template-columns: minmax(0, 1fr) minmax(190px, .72fr); gap: 12px; }
       .education-story, .education-map-card, .education-person-card { padding: 16px; }
-      .journey-figure { height: 165px; }
+      .journey-figure { width: 128px; height: 188px; }
     }
     @media (max-width: 560px) {
       .wrap { width: min(100% - 28px, 1100px); }
@@ -662,7 +709,12 @@
       .education-explorer { grid-template-columns: 1fr; grid-template-rows: auto; }
       .education-story, .education-map-card, .education-person-card, .education-controls { grid-column: 1; grid-row: auto; }
       .education-person-card { min-height: 150px; }
-      .journey-figure { height: 145px; }
+      .journey-figure { width: 122px; height: 179px; }
+      .education-map { min-height: 200px; }
+      .map-region-label { display: none; }
+      .education-map-stage-label { font-size: .68rem; }
+      .education-map-stage-number { width: 32px; height: 32px; }
+      .education-map-stages::before { top: 15px; }
       .education-controls { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; }
       .education-controls button { min-width: 40px; padding-inline: 8px; }
       .key-row { flex-wrap: wrap; }
@@ -849,6 +901,177 @@
           <p class="education-stage-meta" id="educationStageMeta">Santa Joaquina de Vedruna FEC · fechas no especificadas</p>
           <p class="meta" id="educationStageDescription">Mi primera etapa educativa. La localidad y las fechas no aparecen en la información disponible.</p>
         </div>
+        <div class="education-map-card">
+          <p class="education-map-label">Mapa interactivo · único lugar geográfico indicado: Texas</p>
+          <p class="education-map-intro">La ruta inferior ordena las etapas; no asigna ubicaciones a los centros sin localidad confirmada.</p>
+          <svg class="education-map" viewBox="0 0 720 360" role="img" aria-labelledby="educationMapTitle educationMapDescription">
+            <title id="educationMapTitle">Mapa esquemático de las etapas formativas</title>
+            <desc id="educationMapDescription">Mapa ilustrativo, no a escala. El único marcador geográfico se sitúa de forma regional en Texas durante Panhandle High School. Las otras etapas aparecen en la secuencia temporal y no se asignan a puntos del mapa porque sus localidades no están confirmadas.</desc>
+            <defs>
+              <linearGradient id="mapWater" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f4fbfd"/>
+                <stop offset="1" stop-color="#dcecf2"/>
+              </linearGradient>
+              <linearGradient id="mapLand" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#d8e9df"/>
+                <stop offset="1" stop-color="#b9d5cc"/>
+              </linearGradient>
+            </defs>
+            <rect class="map-water" x="4" y="4" width="712" height="352" rx="22"/>
+            <path class="map-grid" d="M22 104h676M22 180h676M22 256h676M170 14c-29 65-29 233 0 336m190-336c-20 65-20 233 0 336m190-336c20 65 20 233 0 336"/>
+            <path class="map-land" d="m62 78 24-24 50-16 41 8 25 18 42 8 28 27-12 25-32 10-16 25-31 6-14 28-22 9-12-24-25-10-9-24-31-8-17-22-27-4-10-23 13-19z"/>
+            <path class="map-land" d="m221 194 24 7 11 19 18 15-2 26-11 13-8 37-15 33-15-22-3-31-14-26 7-25-14-17z"/>
+            <path class="map-land" d="m344 88 17-16 22 5 11-14 28 2 14 15-10 15-22-1-12 14-25-4-13 12-18-10z"/>
+            <path class="map-land" d="m369 123 26-9 28 9 20 25-6 34-17 29-8 37-17 24-14-22-2-29-17-25-8-30-14-20z"/>
+            <path class="map-land" d="m421 73 32-28 55 5 23 14 54 3 31 17 42 5 20 25-18 17-34-4-21 17-30-5-23 19-34-9-18 14-22-18-27 4-17-18-29 2-17-20-25 3-8-18z"/>
+            <path class="map-land" d="m570 257 30-12 35 9 24 22-12 27-35 5-25-16z"/>
+            <text class="map-region-label" x="82" y="115">NORTEAMÉRICA</text>
+            <text class="map-region-label" x="227" y="280">SUDAMÉRICA</text>
+            <text class="map-region-label" x="345" y="107">EUROPA</text>
+            <text class="map-region-label" x="378" y="215">ÁFRICA</text>
+            <text class="map-region-label" x="514" y="148">ASIA</text>
+            <text class="map-region-label" x="581" y="292">OCEANÍA</text>
+            <g class="map-texas" aria-hidden="true">
+              <circle class="map-pulse" cx="199" cy="158" r="19"/>
+              <path class="map-pin" d="M199 142c-10 0-17 7-17 16 0 12 17 28 17 28s17-16 17-28c0-9-7-16-17-16zm0 22a6 6 0 1 1 0-12 6 6 0 0 1 0 12z"/>
+              <text class="map-pin-label" x="224" y="164">TEXAS · EE. UU.</text>
+            </g>
+          </svg>
+          <p class="education-map-note" id="educationMapNote">Localidad no especificada en la información disponible.</p>
+          <ol class="education-map-stages" aria-label="Etapas cronológicas del recorrido educativo">
+            <li><button class="education-map-stage" type="button" data-education-stage="0" aria-label="Seleccionar etapa 1: Educación Primaria y Secundaria"><span class="education-map-stage-number">01</span><span class="education-map-stage-label">Primaria / Secundaria</span></button></li>
+            <li><button class="education-map-stage" type="button" data-education-stage="1" aria-label="Seleccionar etapa 2: Panhandle High School"><span class="education-map-stage-number">02</span><span class="education-map-stage-label">Panhandle High School</span></button></li>
+            <li><button class="education-map-stage" type="button" data-education-stage="2" aria-label="Seleccionar etapa 3: Vermont Academy en el Liceo Europeo"><span class="education-map-stage-number">03</span><span class="education-map-stage-label">Vermont / Liceo Europeo</span></button></li>
+            <li><button class="education-map-stage" type="button" data-education-stage="3" aria-label="Seleccionar etapa 4: Centro Aero-Formación NELSO"><span class="education-map-stage-number">04</span><span class="education-map-stage-label">Aero-Formación NELSO</span></button></li>
+            <li><button class="education-map-stage" type="button" data-education-stage="4" aria-label="Seleccionar etapa 5: ESIC University"><span class="education-map-stage-number">05</span><span class="education-map-stage-label">ESIC University</span></button></li>
+          </ol>
+        </div>
+        <div class="education-person-card">
+          <div class="education-person-copy">
+            <strong>Mi recorrido</strong>
+            <span id="educationPersonDescription">Ilustración simbólica: etapa escolar inicial.</span>
+          </div>
+          <svg class="journey-figure" viewBox="0 0 150 220" role="img" aria-labelledby="journeyFigureTitle journeyFigureDescription">
+            <title id="journeyFigureTitle">Ilustración detallada del recorrido educativo</title>
+            <desc id="journeyFigureDescription">Personaje original con expresiones, peinados, ropa y accesorios simbólicos que cambian en cada etapa y aumenta progresivamente de estatura. No es un retrato ni documenta la vestimenta real de Diego.</desc>
+            <path d="M18 211h114" fill="none" stroke="#cbd9e2" stroke-width="3" stroke-linecap="round"/>
+            <g id="journeyFigure">
+              <path class="journey-neck" d="M68 51h14v19H68z"/>
+              <path class="journey-arm-skin" d="M57 68q-8 1-11 10l-9 31q-2 7 4 10l5 2q5 1 7-6l8-27 8-11zm36 0q8 1 11 10l9 31q2 7-4 10l-5 2q-5 1-7-6l-8-27-8-11z"/>
+              <path class="journey-pants" d="M51 131h48l4 50-5 15H81l-6-34-6 34H51l4-15-8-30-4 30 4 15H30l-5-15 6-50z"/>
+              <path class="journey-pants-detail" d="M75 136v22m-17 19-2 13m26-13 3 13m-45-39 4 7m50-7 4 7"/>
+              <path class="journey-ear" d="M56 35q-8-3-8 5t9 7m36-12q8-3 8 5t-9 7"/>
+              <ellipse class="journey-face" cx="75" cy="35" rx="19" ry="22"/>
+              <ellipse class="journey-eye-white" cx="68" cy="37" rx="4" ry="3"/>
+              <ellipse class="journey-eye-white" cx="82" cy="37" rx="4" ry="3"/>
+              <circle class="journey-pupil" cx="69" cy="37" r="1.7"/>
+              <circle class="journey-pupil" cx="81" cy="37" r="1.7"/>
+              <circle class="journey-cheek" cx="62" cy="45" r="3"/>
+              <circle class="journey-cheek" cx="88" cy="45" r="3"/>
+              <path class="journey-face-detail" d="m75 39-2 7 3 1"/>
+              <g class="journey-expression journey-expression--school">
+                <path class="journey-face-detail" d="M62 30q4-3 8-1m6 0q4-2 8 1m-14 21q5 4 10 0"/>
+              </g>
+              <g class="journey-expression journey-expression--travel">
+                <path class="journey-face-detail" d="M62 29q4-4 8-2m6 0q4-2 8 2m-14 20q6 7 12 0"/>
+                <path d="M70 50q5 5 10 0" fill="#fff3e8" stroke="#805c45" stroke-width="1"/>
+              </g>
+              <g class="journey-expression journey-expression--academy">
+                <path class="journey-face-detail" d="M62 30q4-2 8 0m6 0q4-2 8-1m-14 20q5 5 11 0"/>
+                <path d="M71 52h8" stroke="#fff3e8" stroke-width="1.2" stroke-linecap="round"/>
+              </g>
+              <g class="journey-expression journey-expression--technical">
+                <path class="journey-face-detail" d="m62 30 8 1m6-1 8-1m-13 22h8"/>
+              </g>
+              <g class="journey-expression journey-expression--university">
+                <path class="journey-face-detail" d="M62 30q4-3 8-1m6 0q4-2 8 1m-14 21q5 5 10 0"/>
+                <path d="m72 52 3 2 3-2" fill="none" stroke="#fff3e8" stroke-width="1" stroke-linecap="round"/>
+              </g>
+              <g class="journey-hair-variant journey-hair--school">
+                <path class="journey-hair" d="M56 36q-3-18 10-22 17-8 29 4 7 7 1 20-3-8-10-11-7-3-13 1-7 6-17 8z"/>
+                <path class="journey-hair-detail" d="M61 23q7-8 16-7m8 2q6 3 8 8"/>
+              </g>
+              <g class="journey-hair-variant journey-hair--travel">
+                <path class="journey-hair" d="M55 36q-1-18 13-22 18-6 28 8 5 7 0 17-4-8-10-10-9 2-14 1-7 5-17 6z"/>
+                <path class="journey-hair" d="M57 31q10 3 18-4 7-6 18-3-10 1-15 8-9 7-20 6z"/>
+                <path class="journey-hair-detail" d="M63 20q8-7 16-5"/>
+              </g>
+              <g class="journey-hair-variant journey-hair--academy">
+                <path class="journey-hair" d="M55 37q-3-17 11-23 16-8 28 4 7 8 1 20l-5-8-6 4-7-6-7 6-7-2z"/>
+                <path class="journey-hair-detail" d="M60 22q4-8 10-7m4-2q8-1 12 4m-23 18q-3 4-1 8m28-12q4 4 2 9"/>
+              </g>
+              <g class="journey-hair-variant journey-hair--technical">
+                <path class="journey-hair" d="M56 36q-2-17 12-22 16-6 27 5 5 6 1 16-6-7-13-9-12 8-27 10z"/>
+                <path class="journey-hair-detail" d="M64 20q8-6 17-3m9 3 3 4"/>
+              </g>
+              <g class="journey-hair-variant journey-hair--university">
+                <path class="journey-hair" d="M56 36q-2-18 12-22 18-7 29 8 4 6 0 14-4-8-11-10-13 4-22 9z"/>
+                <path class="journey-hair" d="M58 31q12 1 18-8 7-7 19-2-12-1-17 8-8 7-20 7z"/>
+                <path class="journey-hair-detail" d="M64 20q6-5 12-4"/>
+              </g>
+              <g class="journey-outfit journey-outfit--school" aria-hidden="true">
+                <path class="journey-school-bag" d="M57 77q-12-1-13 10l-1 34q0 6 7 6h12V86m-13 11h10v20H49z"/>
+                <path class="journey-clothes journey-school-shirt" d="m59 65-10 5-7 22 12 5 6-12-3 46h36l-3-46 6 12 12-5-7-22-10-5q-16 11-32 0z"/>
+                <path class="journey-school-detail" d="m66 66 9 10 9-10-5 16h-8z"/>
+                <path d="M75 80v38m-4-29h8m-8 8h8" fill="none" stroke="#f5f8fa" stroke-width="1.5"/>
+                <path d="M51 89h10m33 0h9" fill="none" stroke="#d1e6ef" stroke-width="2"/>
+              </g>
+              <g class="journey-outfit journey-outfit--travel" aria-hidden="true">
+                <path class="journey-clothes journey-travel-jacket" d="m59 65-10 6-7 21 12 5 6-12-3 46h36l-3-46 6 12 12-5-7-21-10-6q-16 10-32 0z"/>
+                <path class="journey-travel-trim" d="m63 67 12 11 12-11-7 27h-10z"/>
+                <path d="M75 80v52m-2-45h4m-4 12h4m-4 12h4" fill="none" stroke="#9d6135" stroke-width="1.5"/>
+                <path class="journey-travel-strap" d="m57 73 38 51"/>
+                <path class="journey-travel-bag" d="M91 115h17q5 0 5 5v13H91z"/>
+                <path d="M96 115v-4h8v4m-10 10h17" fill="none" stroke="#33493c" stroke-width="1.5"/>
+                <path d="M51 88h10m38 0h10" fill="none" stroke="#edb879" stroke-width="2"/>
+              </g>
+              <g class="journey-outfit journey-outfit--academy" aria-hidden="true">
+                <path class="journey-clothes journey-academy-sweater" d="m59 65-11 6-7 22 12 5 6-12-3 46h38l-3-46 6 12 12-5-7-22-11-6q-16 10-32 0z"/>
+                <path d="m66 67 9 10 9-10-5 17h-8z" fill="#f3e7c5" stroke="#2f6657" stroke-width="1.5"/>
+                <path class="journey-academy-stripe" d="m49 91 10 3m-11 4 10 3m34-10 10-3m-9 11 10-3M58 105h34m-35 5h36"/>
+                <path d="M85 79q5 0 5 5t-5 5h-5v-10z" fill="#d7962e" stroke="#f3e7c5" stroke-width="1.3"/>
+              </g>
+              <g class="journey-outfit journey-outfit--technical" aria-hidden="true">
+                <path class="journey-clothes journey-technical-jacket" d="m59 65-12 6-7 22 12 5 6-12-3 46h40l-3-46 6 12 12-5-7-22-12-6q-16 10-32 0z"/>
+                <path d="m66 67 9 9 9-9-4 13h-10z" fill="#9eacd2" stroke="#415a91" stroke-width="1.4"/>
+                <path class="journey-technical-detail" d="M75 78v54m-17-23h11m7 0h11m-29 4v13m34-13v13"/>
+                <path d="M59 110h12v13H59zm20 0h12v13H79z" fill="#526ca6" stroke="#eaf1f8" stroke-width="1.4"/>
+                <circle cx="75" cy="88" r="1.6" fill="#f5f8fa"/><circle cx="75" cy="97" r="1.6" fill="#f5f8fa"/>
+              </g>
+              <g class="journey-outfit journey-outfit--university" aria-hidden="true">
+                <path class="journey-clothes journey-university-shirt" d="m59 65-10 6-7 21 12 5 6-12-3 46h36l-3-46 6 12 12-5-7-21-10-6q-16 10-32 0z"/>
+                <path class="journey-university-detail" d="m67 66 8 10 8-10-4 14-4 5-4-5z"/>
+                <path class="journey-clothes journey-university-blazer" d="m59 67-10 4-7 21 12 5 6-12-3 46h8l10-44 10 44h8l-3-46 6 12 12-5-7-21-10-4-16 12z"/>
+                <path d="m59 70 16 11-9 23-8-17m33-17L75 81l9 23 8-17" fill="#f5f8fa" stroke="#162a3a" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="m72 82 3 4 3-4-2 17h-2z" fill="#d7962e" stroke="#80530f" stroke-width="1.1"/>
+                <path d="M89 111h8v10h-8m3-8h3" fill="none" stroke="#b6c9d4" stroke-width="1.5"/>
+                <circle cx="84" cy="109" r="1.5" fill="#d7962e"/><circle cx="84" cy="118" r="1.5" fill="#d7962e"/>
+              </g>
+              <path class="journey-hand" d="M40 118q-5 0-6 5l1 5q1 4 5 3l5-3-1-8zm70 0q5 0 6 5l-1 5q-1 4-5 3l-5-3 1-8z"/>
+              <path d="M36 124v4m4-3v4m66-4v4m4-5v4" fill="none" stroke="#805c45" stroke-width="1.2" stroke-linecap="round"/>
+              <g class="journey-shoes journey-shoes--school" aria-hidden="true">
+                <path class="journey-shoe" d="M32 193h19l7 8q2 5-5 5H30q-5 0-3-5l2-5zm49 0h18l8 8q3 5-5 5H79q-4 0-3-5z"/>
+                <path class="journey-shoe-detail" d="m38 197 8 2m-5-4 8 2m39 2 8 2m-4-5 7 2"/>
+              </g>
+              <g class="journey-shoes journey-shoes--travel" aria-hidden="true">
+                <path class="journey-shoe" d="M33 184h15l3 9 7 8q2 5-5 5H30q-5 0-3-5l3-7zm49 0h15l2 9 8 8q3 5-5 5H79q-4 0-3-5l4-7z"/>
+                <path d="M32 190h18m34 0h16" fill="none" stroke="#c9aa7d" stroke-width="2"/>
+              </g>
+              <g class="journey-shoes journey-shoes--academy" aria-hidden="true">
+                <path class="journey-shoe" d="M32 193h20l6 8q1 5-5 5H29q-5 0-3-5l2-5zm49 0h19l8 8q2 5-5 5H79q-4 0-3-5z"/>
+                <path d="M38 198h9m39 0h9" fill="none" stroke="#d8c99f" stroke-width="2"/>
+              </g>
+              <g class="journey-shoes journey-shoes--technical" aria-hidden="true">
+                <path class="journey-shoe" d="M32 184h16l3 9 7 8q2 5-5 5H29q-5 0-3-5l3-7zm50 0h15l2 9 8 8q3 5-5 5H79q-4 0-3-5z"/>
+                <path d="M29 202h29m19 0h31" fill="none" stroke="#d9e3ed" stroke-width="2"/>
+              </g>
+              <g class="journey-shoes journey-shoes--university" aria-hidden="true">
+                <path class="journey-shoe" d="M32 193h20l6 8q1 5-5 5H29q-5 0-3-5l2-5zm49 0h20l8 8q2 5-5 5H79q-4 0-3-5z"/>
+                <path d="M36 197h10m40 0h10" fill="none" stroke="#a9bac6" stroke-width="1.4"/>
+              </g>
+            </g>
+          </svg>
+        </div>
         <div class="education-controls">
           <button type="button" id="educationPrevious" aria-label="Etapa educativa anterior">←</button>
           <div class="education-range-wrap">
@@ -857,70 +1080,6 @@
           </div>
           <button type="button" id="educationNext" aria-label="Etapa educativa siguiente">→</button>
           <output class="education-stage-output" id="educationStageOutput" for="educationStageRange">1 / 5</output>
-        </div>
-        <div class="education-map-card">
-          <p class="education-map-label">Recorrido formativo · mapa esquemático</p>
-          <svg class="education-map" viewBox="0 0 360 190" role="img" aria-labelledby="educationMapTitle educationMapDescription">
-            <title id="educationMapTitle">Mapa esquemático de las etapas formativas</title>
-            <desc id="educationMapDescription">Solo se representa con una ubicación concreta Texas, Estados Unidos, durante la etapa de Panhandle High School. Las localidades de los demás centros no están especificadas.</desc>
-            <path class="map-land" d="m27 48 22-20 41-9 29 12 13 25-12 15-2 17-17 8-7 22-16 5-7-17-18-8-10-24-20-4zm61 77 19 3 10 18-9 28-12-5-3-19-13-10z"/>
-            <path class="map-land" d="m166 43 14-9 12 5 8-8 20 4 8 13-9 9-17-3-9 10-18-5zm17 29 20 3 15 18-7 24-12 18-12-8-6-21-10-17z"/>
-            <path class="map-land" d="m222 42 23-19 35 5 14 14 32 4 12 17-16 12-24-7-14 14-23-8-19 10-12-15-22 1-12-13z"/>
-            <path class="map-land" d="m287 121 18-8 19 9 8 19-17 10-21-8z"/>
-            <g class="map-texas" aria-hidden="true">
-              <circle class="map-pulse" cx="105" cy="96" r="13"/>
-              <circle class="map-pin" cx="105" cy="96" r="7"/>
-              <text x="116" y="101" fill="#12324b" font-size="12" font-weight="700">Texas</text>
-            </g>
-            <text x="25" y="181" fill="#516578" font-size="10">Norteamérica</text>
-            <text x="218" y="181" fill="#516578" font-size="10">Europa / otros destinos no ubicados</text>
-          </svg>
-          <p class="education-map-note" id="educationMapNote">Localidad no especificada en la información disponible.</p>
-        </div>
-        <div class="education-person-card">
-          <div class="education-person-copy">
-            <strong>Mi recorrido</strong>
-            <span id="educationPersonDescription">Ilustración simbólica: etapa escolar inicial.</span>
-          </div>
-          <svg class="journey-figure" viewBox="0 0 100 180" role="img" aria-labelledby="journeyFigureTitle journeyFigureDescription">
-            <title id="journeyFigureTitle">Ilustración del crecimiento durante las etapas educativas</title>
-            <desc id="journeyFigureDescription">Personaje ilustrado que aumenta de estatura y muestra atuendos simbólicos distintos según la etapa seleccionada. La ropa no representa vestimenta real de la persona.</desc>
-            <path d="M10 172h80" fill="none" stroke="#cbd9e2" stroke-width="3" stroke-linecap="round"/>
-            <g id="journeyFigure">
-              <circle class="journey-head" cx="50" cy="30" r="16"/>
-              <path class="journey-hair" d="M34 28c1-16 30-22 34 1-7-7-13-8-20-6-5 2-9 5-14 5z"/>
-              <path class="journey-pants" d="M27 100h23v54l-9 17H28l7-21zm23 0h23l-5 50 8 21H61l-11-17z"/>
-              <g class="journey-outfit journey-outfit--school" aria-hidden="true">
-                <path class="journey-school-bag" d="M30 62q-12 0-12 11v19q0 4 5 4h8V66m-7 11v14"/>
-                <path class="journey-clothes journey-school-shirt" d="m39 51-7 4-6 17 10 4 4-9-3 33h26l-3-33 4 9 10-4-6-17-7-4q-11 9-22 0z"/>
-                <path class="journey-school-detail" d="m43 52 7 8 7-8-4 23h-6z"/>
-              </g>
-              <g class="journey-outfit journey-outfit--travel" aria-hidden="true">
-                <path class="journey-clothes journey-travel-jacket" d="m39 51-8 5-5 17 10 4 4-9-3 33h26l-3-33 4 9 10-4-5-17-8-5q-11 8-22 0z"/>
-                <path class="journey-travel-trim" d="m41 52 9 9 9-9-4 20h-10z"/>
-                <path class="journey-travel-strap" d="m37 58 22 39"/>
-                <path class="journey-travel-bag" d="M57 83h15v16H57z"/>
-                <path d="M61 83v-3h7v3" fill="none" stroke="#33493c" stroke-width="2"/>
-              </g>
-              <g class="journey-outfit journey-outfit--academy" aria-hidden="true">
-                <path class="journey-clothes journey-academy-sweater" d="m39 51-8 5-5 17 10 4 4-9-3 33h26l-3-33 4 9 10-4-5-17-8-5q-11 8-22 0z"/>
-                <path d="m43 52 7 8 7-8-4 13h-6z" fill="#f3e7c5" stroke="#2f6657" stroke-width="1.5"/>
-                <path class="journey-academy-stripe" d="M31 87h38m-40 7h42"/>
-              </g>
-              <g class="journey-outfit journey-outfit--technical" aria-hidden="true">
-                <path class="journey-clothes journey-technical-jacket" d="m39 51-9 5-5 17 10 4 4-9-3 33h28l-3-33 4 9 10-4-5-17-9-5q-11 8-22 0z"/>
-                <path class="journey-technical-detail" d="M50 61v39m-12-9h9m4 0h9"/>
-                <path d="M38 81h10v8H38zm14 0h10v8H52z" fill="#526ca6" stroke="#eaf1f8" stroke-width="1.5"/>
-              </g>
-              <g class="journey-outfit journey-outfit--university" aria-hidden="true">
-                <path class="journey-clothes journey-university-shirt" d="m39 51-8 5-5 17 10 4 4-9-3 33h26l-3-33 4 9 10-4-5-17-9-5q-11 8-22 0z"/>
-                <path class="journey-university-detail" d="m44 52 6 7 6-7-3 12-3 4-3-4z"/>
-                <path class="journey-clothes journey-university-blazer" d="m37 53 13 9-9 39H27l7-44zm26 0-13 9 9 39h14l-7-44z"/>
-                <path d="m37 55 13 8 13-8-5 17-8-8-8 8z" fill="#f5f8fa" stroke="#162a3a" stroke-width="1.5"/>
-              </g>
-              <path d="M34 169h10m17 0h11" fill="none" stroke="#12324b" stroke-width="5" stroke-linecap="round"/>
-            </g>
-          </svg>
         </div>
       </div>
     </section>
@@ -1296,6 +1455,7 @@ Actualmente trabajando en MOEVE Trading, S.A.U., en prácticas de desarrollo de 
       const stageOutput = document.getElementById("educationStageOutput");
       const previousButton = document.getElementById("educationPrevious");
       const nextButton = document.getElementById("educationNext");
+      const mapStageButtons = [...educationExplorer.querySelectorAll("[data-education-stage]")];
 
       function showEducationStage(rawIndex) {
         const index = Math.max(0, Math.min(educationStages.length - 1, Number(rawIndex)));
@@ -1313,11 +1473,18 @@ Actualmente trabajando en MOEVE Trading, S.A.U., en prácticas de desarrollo de 
         figure.style.setProperty("--figure-growth", stage.growth);
         previousButton.disabled = index === 0;
         nextButton.disabled = index === educationStages.length - 1;
+        mapStageButtons.forEach((button, stageIndex) => {
+          if (stageIndex === index) button.setAttribute("aria-current", "step");
+          else button.removeAttribute("aria-current");
+        });
       }
 
       stageRange.addEventListener("input", () => showEducationStage(stageRange.value));
       previousButton.addEventListener("click", () => showEducationStage(Number(stageRange.value) - 1));
       nextButton.addEventListener("click", () => showEducationStage(Number(stageRange.value) + 1));
+      mapStageButtons.forEach((button) => {
+        button.addEventListener("click", () => showEducationStage(button.dataset.educationStage));
+      });
       showEducationStage(stageRange.value);
     }
 
