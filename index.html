@@ -437,31 +437,65 @@
     .education-stage-count { margin: 0 0 5px; color: #80530f; font-size: .76rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
     .education-stage-title { margin: 0; font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.3; }
     .education-stage-meta { margin: 8px 0 0; color: var(--muted); font-size: .9rem; }
-    .education-map-label { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 1rem; font-weight: 750; }
-    .education-map-label::before { content: ""; width: 10px; height: 10px; flex: none; border: 3px solid #fff; border-radius: 50%; background: #d7962e; box-shadow: 0 0 0 2px #b97810; }
-    .education-map-intro { margin: 0 0 8px; color: var(--muted); font-size: .84rem; }
-    .education-map { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; overflow: hidden; border: 1px solid #bfd5df; border-radius: 18px; background: #e7f2f6; }
-    .map-water { fill: url(#mapWater); stroke: #bfd5df; stroke-width: 2; }
-    .map-grid { fill: none; stroke: #c6dce5; stroke-width: 1.2; stroke-dasharray: 4 9; opacity: .8; }
-    .map-land { fill: url(#mapLand); stroke: #7295a6; stroke-width: 2.6; stroke-linejoin: round; }
-    .map-region-label { display: none; }
-    .map-texas, .map-madrid { display: none; }
-    .education-explorer[data-stage="1"] .map-texas { display: block; }
+    .education-map-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(235px, .75fr); gap: 14px; align-items: stretch; }
+    .education-map-focus, .education-route-overview { min-width: 0; padding: 15px; border: 1px solid #c7d8df; border-radius: 18px; }
+    .education-map-focus { background: linear-gradient(145deg, #f8fcfd, #edf5f7); }
+    .education-map-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+    .education-map-heading-copy { display: grid; gap: 2px; min-width: 0; }
+    .education-map-heading-copy span { color: #4a6374; font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .education-map-heading-copy strong { color: #17364b; font-size: 1.08rem; line-height: 1.2; }
+    .education-map-step { flex: none; padding: 6px 10px; border: 1px solid #bdcfd8; border-radius: 999px; background: #fff; color: #24465b; font-size: .74rem; font-weight: 800; }
+    .education-map { display: block; width: 100%; height: auto; aspect-ratio: 1.7 / 1; overflow: hidden; border: 1px solid #9dbbc7; border-radius: 14px; background: #d8eaf0; }
+    .map-water { fill: #d8eaf0; }
+    .map-graticule { fill: none; stroke: #91b4c1; stroke-width: .45; stroke-dasharray: 2 2; opacity: .55; vector-effect: non-scaling-stroke; }
+    .map-geography, .map-borders, .map-state-context, .map-highlight { pointer-events: none; }
+    .map-land { fill: #dce8df; }
+    .map-borders { fill: none; stroke: #748985; stroke-width: .45; vector-effect: non-scaling-stroke; }
+    .map-state-context { fill: none; stroke: #879a97; stroke-width: .55; vector-effect: non-scaling-stroke; }
+    .map-highlight { display: none; }
+    .education-explorer[data-stage="1"] .map-highlight-texas,
+    .education-explorer:not([data-stage="1"]) .map-highlight-spain { display: block; }
+    .map-madrid, .map-texas-label { display: none; }
+    .education-explorer[data-stage="1"] .map-texas-label,
     .education-explorer:not([data-stage="1"]) .map-madrid { display: block; }
-    .map-pin { fill: #d7962e; stroke: #fff; stroke-width: 2.5; filter: drop-shadow(0 3px 4px rgba(27,54,72,.25)); }
-    .map-pulse { fill: rgba(215,150,46,.18); stroke: #d7962e; stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: map-pulse 1.8s ease-out infinite; }
-    .map-pin-label { fill: #17364b; font-size: 11px; font-weight: 800; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+    .map-pin { fill: #c47b0e; stroke: #fff; stroke-width: .32; vector-effect: non-scaling-stroke; }
+    .map-pulse { fill: rgba(215,150,46,.18); stroke: #c47b0e; stroke-width: .22; transform-box: fill-box; transform-origin: center; animation: map-pulse 1.8s ease-out infinite; vector-effect: non-scaling-stroke; }
+    .map-pin-label { fill: #17364b; font-size: 1.6px; font-weight: 900; paint-order: stroke; stroke: #fff; stroke-width: .42px; stroke-linejoin: round; }
+    .map-pin-sub-label { fill: #35556a; font-size: 1.05px; font-weight: 800; paint-order: stroke; stroke: #fff; stroke-width: .35px; stroke-linejoin: round; }
     @keyframes map-pulse { from { transform: scale(.55); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
-    .education-map-note { min-height: 1.4em; margin: 6px 0 0; color: #35556a; font-size: .86rem; font-weight: 600; }
-    .education-map-stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; gap: 4px; margin: 12px 0 0; padding: 0; list-style: none; }
-    .education-map-stages::before { content: ""; position: absolute; z-index: 0; top: 17px; right: 9%; left: 9%; height: 3px; border-radius: 4px; background: #c4d9e2; }
+    .education-map-note { min-height: 1.4em; margin: 8px 0 0; color: #35556a; font-size: .81rem; font-weight: 650; line-height: 1.4; }
+    .education-route-overview { display: flex; flex-direction: column; gap: 9px; background: #f4f8fa; }
+    .education-route-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .education-route-heading strong { color: #17364b; font-size: .92rem; }
+    .education-route-current { color: #80530f; font-size: .68rem; font-weight: 800; white-space: nowrap; }
+    .education-route-map { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; border: 1px solid #aac3cc; border-radius: 12px; background: #d8eaf0; }
+    .route-path { fill: none; stroke: #235e78; stroke-width: 1.7; stroke-dasharray: 5 4; opacity: .92; vector-effect: non-scaling-stroke; }
+    .route-stop-ring { fill: #fff; stroke: #235e78; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+    .route-stop-core { fill: #d7962e; stroke: #fff; stroke-width: .8; vector-effect: non-scaling-stroke; }
+    .route-stop-label { fill: #17364b; font-size: 17px; font-weight: 900; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+    .route-stop-caption { fill: #2f5368; font-size: 12px; font-weight: 800; paint-order: stroke; stroke: #fff; stroke-width: 2.5px; stroke-linejoin: round; }
+    .education-explorer[data-stage="1"] .route-texas .route-stop-ring,
+    .education-explorer:not([data-stage="1"]) .route-madrid .route-stop-ring { stroke: #a45e00; stroke-width: 3; }
+    .education-explorer[data-stage="1"] .route-texas .route-stop-core,
+    .education-explorer:not([data-stage="1"]) .route-madrid .route-stop-core { fill: #f3b84d; }
+    .education-route-caption { margin: 0; color: #42596b; font-size: .75rem; line-height: 1.4; }
+    .education-route-legend { display: grid; gap: 5px; margin-top: auto; }
+    .education-route-item { display: flex; align-items: center; gap: 7px; padding: 5px 7px; border: 1px solid transparent; border-radius: 9px; color: #42596b; font-size: .72rem; line-height: 1.3; }
+    .education-route-item b { display: grid; min-width: 29px; height: 24px; place-items: center; border: 1px solid #bdcfd8; border-radius: 7px; background: #fff; color: #24465b; font-size: .65rem; }
+    .education-explorer[data-stage="1"] .education-route-item.route-texas-key,
+    .education-explorer:not([data-stage="1"]) .education-route-item.route-madrid-key { border-color: #d4a554; background: #fff7e7; color: #263f50; font-weight: 750; }
+    .education-map-attribution { margin: 9px 0 0; color: #607482; font-size: .67rem; line-height: 1.4; }
+    .education-map-stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; gap: 4px; margin: 14px 0 0; padding: 0; list-style: none; }
+    .education-map-stages::before { content: ""; position: absolute; z-index: 0; top: 17px; right: 9%; left: 9%; height: 3px; border-radius: 4px; background: #9fbac5; }
     .education-map-stages li { min-width: 0; }
-    .education-map-stage { position: relative; z-index: 1; display: grid; justify-items: center; gap: 7px; width: 100%; min-height: 74px; padding: 0 4px; border: 0; border-radius: 10px; background: transparent; color: #3e586c; font: inherit; text-align: center; cursor: pointer; }
+    .education-map-stage { position: relative; z-index: 1; display: grid; justify-items: center; gap: 5px; width: 100%; min-height: 82px; padding: 2px 4px 5px; border: 0; border-radius: 10px; background: transparent; color: #3e586c; font: inherit; text-align: center; cursor: pointer; }
     .education-map-stage:focus-visible { outline: 3px solid #d7962e; outline-offset: 3px; }
-    .education-map-stage-number { display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid #a9c1ce; border-radius: 50%; background: #f7fbfd; color: #35556a; font-size: .78rem; font-weight: 800; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
-    .education-map-stage[aria-current="step"] .education-map-stage-number { transform: scale(1.08); border-color: #9c6414; background: #d7962e; color: #172f40; box-shadow: 0 0 0 4px rgba(215,150,46,.17); }
+    .education-map-stage-number { display: grid; place-items: center; width: 38px; height: 38px; border: 2px solid #86a8b6; border-radius: 50%; background: #f7fbfd; color: #24465b; font-size: .78rem; font-weight: 850; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
+    .education-map-stage[aria-current="step"] .education-map-stage-number { transform: scale(1.12); border-color: #9c6414; background: #f2c46f; color: #172f40; box-shadow: 0 0 0 5px rgba(215,150,46,.2); }
     .education-map-stage-label { max-width: 150px; color: #39566a; font-size: .78rem; font-weight: 650; line-height: 1.25; }
     .education-map-stage[aria-current="step"] .education-map-stage-label { color: #17364b; font-weight: 800; }
+    .education-map-stage-location { color: #607482; font-size: .64rem; font-weight: 750; letter-spacing: .05em; text-transform: uppercase; }
+    .education-map-stage[aria-current="step"] .education-map-stage-location { color: #80530f; }
     .education-person-card { grid-column: 2; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; overflow: hidden; background: linear-gradient(145deg, #f8fbfd, #edf5f8); }
     .education-person-copy { align-self: start; }
     .education-person-copy strong { display: block; font-size: .92rem; }
@@ -723,6 +757,12 @@
       .profile-story { max-width: 100%; }
       .education-explorer { grid-template-columns: minmax(0, 1fr) minmax(190px, .72fr); gap: 12px; }
       .education-story, .education-map-card, .education-person-card { padding: 16px; }
+      .education-map-layout { grid-template-columns: minmax(0, 1fr); }
+      .education-route-overview { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; }
+      .education-route-heading { grid-column: 1 / -1; }
+      .education-route-map { grid-column: 1; grid-row: 2; }
+      .education-route-caption { grid-column: 1; grid-row: 3; }
+      .education-route-legend { grid-column: 2; grid-row: 2 / 4; }
       .journey-figure { width: 128px; height: 188px; }
     }
     @media (max-width: 560px) {
@@ -758,8 +798,12 @@
       .education-person-card { min-height: 150px; }
       .journey-figure { width: 122px; height: 179px; }
       .education-map { min-height: 0; }
+      .education-map-focus, .education-route-overview { padding: 12px; }
+      .education-route-overview { display: flex; }
+      .education-map-heading-copy strong { font-size: .96rem; }
+      .education-map-stage-label { font-size: .66rem; }
+      .education-map-stage-location { font-size: .57rem; }
       .leadership-emblem { align-items: flex-start; flex-wrap: wrap; }
-      .map-region-label { display: none; }
       .education-map-stage-label { font-size: .68rem; }
       .education-map-stage-number { width: 32px; height: 32px; }
       .education-map-stages::before { top: 15px; }
@@ -990,53 +1034,84 @@
           <p class="meta" id="educationStageDescription">Educación Primaria y Secundaria en Madrid. Las fechas específicas no aparecen en la información disponible.</p>
         </div>
         <div class="education-map-card">
-          <p class="education-map-label">Mapa interactivo · vista regional de la etapa</p>
-          <p class="education-map-intro">La vista se acerca a la región indicada para la etapa seleccionada. El mapa es esquemático y no muestra direcciones.</p>
-          <svg class="education-map" viewBox="240 52 240 120" role="img" aria-labelledby="educationMapTitle educationMapDescription">
-            <title id="educationMapTitle">Mapa esquemático de las etapas formativas</title>
-            <desc id="educationMapDescription">Mapa esquemático, no a escala. La etapa seleccionada se muestra mediante una aproximación regional de Madrid, España; no representa una dirección exacta.</desc>
-            <defs>
-              <linearGradient id="mapWater" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#f4fbfd"/>
-                <stop offset="1" stop-color="#dcecf2"/>
-              </linearGradient>
-              <linearGradient id="mapLand" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#d8e9df"/>
-                <stop offset="1" stop-color="#b9d5cc"/>
-              </linearGradient>
-            </defs>
-            <rect class="map-water" x="4" y="4" width="712" height="352" rx="22"/>
-            <path class="map-grid" d="M22 104h676M22 180h676M22 256h676M170 14c-29 65-29 233 0 336m190-336c-20 65-20 233 0 336m190-336c20 65 20 233 0 336"/>
-            <path class="map-land" d="m62 78 24-24 50-16 41 8 25 18 42 8 28 27-12 25-32 10-16 25-31 6-14 28-22 9-12-24-25-10-9-24-31-8-17-22-27-4-10-23 13-19z"/>
-            <path class="map-land" d="m221 194 24 7 11 19 18 15-2 26-11 13-8 37-15 33-15-22-3-31-14-26 7-25-14-17z"/>
-            <path class="map-land" d="m344 88 17-16 22 5 11-14 28 2 14 15-10 15-22-1-12 14-25-4-13 12-18-10z"/>
-            <path class="map-land" d="m369 123 26-9 28 9 20 25-6 34-17 29-8 37-17 24-14-22-2-29-17-25-8-30-14-20z"/>
-            <path class="map-land" d="m421 73 32-28 55 5 23 14 54 3 31 17 42 5 20 25-18 17-34-4-21 17-30-5-23 19-34-9-18 14-22-18-27 4-17-18-29 2-17-20-25 3-8-18z"/>
-            <path class="map-land" d="m570 257 30-12 35 9 24 22-12 27-35 5-25-16z"/>
-            <text class="map-region-label" x="82" y="115">NORTEAMÉRICA</text>
-            <text class="map-region-label" x="227" y="280">SUDAMÉRICA</text>
-            <text class="map-region-label" x="345" y="107">EUROPA</text>
-            <text class="map-region-label" x="378" y="215">ÁFRICA</text>
-            <text class="map-region-label" x="514" y="148">ASIA</text>
-            <text class="map-region-label" x="581" y="292">OCEANÍA</text>
-            <g class="map-madrid" aria-hidden="true">
-              <circle class="map-pulse" cx="360" cy="112" r="9"/>
-              <circle class="map-pin" cx="360" cy="112" r="4.5"/>
-              <text class="map-pin-label" x="369" y="108">MADRID</text>
-            </g>
-            <g class="map-texas" aria-hidden="true">
-              <circle class="map-pulse" cx="199" cy="158" r="9"/>
-              <circle class="map-pin" cx="199" cy="158" r="4.5"/>
-              <text class="map-pin-label" x="209" y="154">TEXAS · EE. UU.</text>
-            </g>
-          </svg>
-          <p class="education-map-note" id="educationMapNote">Madrid, España · vista regional ampliada; sin dirección exacta.</p>
+          <div class="education-map-layout">
+            <div class="education-map-focus">
+              <div class="education-map-heading">
+                <div class="education-map-heading-copy">
+                  <span>Ubicación general de la etapa</span>
+                  <strong id="educationMapLocation">Madrid, España</strong>
+                </div>
+                <span class="education-map-step" id="educationMapStep">ETAPA 01 / 05</span>
+              </div>
+              <svg class="education-map" viewBox="316.629 81.196 72 36" role="img" aria-labelledby="educationMapTitle educationMapDescription">
+                <title id="educationMapTitle">Mapa geográfico de la etapa educativa seleccionada</title>
+                <desc id="educationMapDescription">Vista regional centrada en Madrid, España. El marcador indica la localidad general y no una dirección exacta.</desc>
+                <rect class="map-water" x="0" y="0" width="720" height="360"/>
+                <path class="map-graticule" d="M0 60H720M0 120H720M0 180H720M0 240H720M0 300H720M120 0V360M240 0V360M360 0V360M480 0V360M600 0V360"/>
+                <use class="map-geography map-land" href="assets/education-map-geography.svg#world-land"/>
+                <use class="map-geography map-borders" href="assets/education-map-geography.svg#world-borders"/>
+                <use class="map-geography map-state-context" href="assets/education-map-geography.svg#texas-region"/>
+                <use class="map-highlight map-highlight-spain" href="assets/education-map-geography.svg#country-spain"/>
+                <use class="map-highlight map-highlight-texas" href="assets/education-map-geography.svg#state-texas"/>
+                <g class="map-madrid" aria-hidden="true">
+                  <circle class="map-pulse" cx="352.63" cy="99.20" r="1.25"/>
+                  <circle class="map-pin" cx="352.63" cy="99.20" r=".7"/>
+                  <text class="map-pin-label" x="354.2" y="99.1">MADRID</text>
+                  <text class="map-pin-sub-label" x="354.2" y="100.45">ESPAÑA</text>
+                </g>
+                <g class="map-texas-label" aria-hidden="true">
+                  <text class="map-pin-label" x="159.8" y="117.3" text-anchor="middle">TEXAS</text>
+                  <text class="map-pin-sub-label" x="159.8" y="118.55" text-anchor="middle">EE. UU.</text>
+                </g>
+              </svg>
+              <p class="education-map-note" id="educationMapNote">Madrid, España · marcador orientativo; no representa una dirección exacta.</p>
+            </div>
+            <aside class="education-route-overview" aria-labelledby="educationRouteHeading">
+              <div class="education-route-heading">
+                <strong id="educationRouteHeading">Recorrido completo</strong>
+                <span class="education-route-current" id="educationRouteCurrent" aria-live="polite">ETAPA 01 / 05</span>
+              </div>
+              <svg class="education-route-map" viewBox="0 0 720 360" role="img" aria-labelledby="educationRouteTitle educationRouteDescription">
+                <title id="educationRouteTitle">Resumen geográfico de las etapas educativas</title>
+                <desc id="educationRouteDescription">La secuencia va de Madrid a Texas y vuelve a Madrid. La etapa seleccionada está resaltada; el trazo no representa una ruta de viaje.</desc>
+                <rect class="map-water" x="0" y="0" width="720" height="360"/>
+                <use class="map-geography map-land" href="assets/education-map-geography.svg#world-land"/>
+                <use class="map-geography map-borders" href="assets/education-map-geography.svg#world-borders"/>
+                <defs>
+                  <marker id="educationRouteArrow" markerWidth="7" markerHeight="7" refX="5.8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+                    <path d="M0 0 7 3.5 0 7z" fill="#235e78"/>
+                  </marker>
+                </defs>
+                <path class="route-path" d="M352.63 99.2Q250 47 159.8 117.7" marker-end="url(#educationRouteArrow)"/>
+                <path class="route-path" d="M159.8 117.7Q258 180 352.63 99.2" marker-end="url(#educationRouteArrow)"/>
+                <g class="route-stop route-madrid" aria-hidden="true">
+                  <circle class="route-stop-ring" cx="352.63" cy="99.2" r="9"/>
+                  <circle class="route-stop-core" cx="352.63" cy="99.2" r="4.2"/>
+                  <text class="route-stop-label" x="365" y="94">01 · 03–05</text>
+                  <text class="route-stop-caption" x="365" y="110">MADRID</text>
+                </g>
+                <g class="route-stop route-texas" aria-hidden="true">
+                  <circle class="route-stop-ring" cx="159.8" cy="117.7" r="9"/>
+                  <circle class="route-stop-core" cx="159.8" cy="117.7" r="4.2"/>
+                  <text class="route-stop-label" x="174" y="113">02</text>
+                  <text class="route-stop-caption" x="174" y="129">TEXAS</text>
+                </g>
+              </svg>
+              <p class="education-route-caption">Secuencia de ubicaciones educativas, no una ruta de viaje.</p>
+              <div class="education-route-legend" role="list" aria-label="Etapas agrupadas por ubicación">
+                <div class="education-route-item route-madrid-key" role="listitem"><b>01</b><span>Primaria / Secundaria · Madrid</span></div>
+                <div class="education-route-item route-texas-key" role="listitem"><b>02</b><span>Panhandle High School · Texas</span></div>
+                <div class="education-route-item route-madrid-key" role="listitem"><b>03–05</b><span>Vermont, NELSO y ESIC · Madrid</span></div>
+              </div>
+            </aside>
+          </div>
+          <p class="education-map-attribution">Cartografía: Natural Earth (fronteras mundiales y localidad de Madrid) y U.S. Census Bureau 2017 (estados). Las ubicaciones son generales, sin direcciones exactas.</p>
           <ol class="education-map-stages" aria-label="Etapas cronológicas del recorrido educativo">
-            <li><button class="education-map-stage" type="button" data-education-stage="0" aria-label="Seleccionar etapa 1: Educación Primaria y Secundaria"><span class="education-map-stage-number">01</span><span class="education-map-stage-label">Primaria / Secundaria</span></button></li>
-            <li><button class="education-map-stage" type="button" data-education-stage="1" aria-label="Seleccionar etapa 2: Panhandle High School"><span class="education-map-stage-number">02</span><span class="education-map-stage-label">Panhandle High School</span></button></li>
-            <li><button class="education-map-stage" type="button" data-education-stage="2" aria-label="Seleccionar etapa 3: Vermont Academy en el Liceo Europeo"><span class="education-map-stage-number">03</span><span class="education-map-stage-label">Vermont / Liceo Europeo</span></button></li>
-            <li><button class="education-map-stage" type="button" data-education-stage="3" aria-label="Seleccionar etapa 4: Centro Aero-Formación NELSO"><span class="education-map-stage-number">04</span><span class="education-map-stage-label">Aero-Formación NELSO</span></button></li>
-            <li><button class="education-map-stage" type="button" data-education-stage="4" aria-label="Seleccionar etapa 5: ESIC University"><span class="education-map-stage-number">05</span><span class="education-map-stage-label">ESIC University</span></button></li>
+            <li><button class="education-map-stage" type="button" data-education-stage="0" aria-label="Seleccionar etapa 1: Educación Primaria y Secundaria, Madrid"><span class="education-map-stage-number">01</span><span class="education-map-stage-label">Primaria / Secundaria</span><span class="education-map-stage-location">Madrid</span></button></li>
+            <li><button class="education-map-stage" type="button" data-education-stage="1" aria-label="Seleccionar etapa 2: Panhandle High School, Texas"><span class="education-map-stage-number">02</span><span class="education-map-stage-label">Panhandle High School</span><span class="education-map-stage-location">Texas</span></button></li>
+            <li><button class="education-map-stage" type="button" data-education-stage="2" aria-label="Seleccionar etapa 3: Vermont Academy en el Liceo Europeo, Madrid"><span class="education-map-stage-number">03</span><span class="education-map-stage-label">Vermont / Liceo Europeo</span><span class="education-map-stage-location">Madrid</span></button></li>
+            <li><button class="education-map-stage" type="button" data-education-stage="3" aria-label="Seleccionar etapa 4: Centro Aero-Formación NELSO, Madrid"><span class="education-map-stage-number">04</span><span class="education-map-stage-label">Aero-Formación NELSO</span><span class="education-map-stage-location">Madrid</span></button></li>
+            <li><button class="education-map-stage" type="button" data-education-stage="4" aria-label="Seleccionar etapa 5: ESIC University, Madrid"><span class="education-map-stage-number">05</span><span class="education-map-stage-label">ESIC University</span><span class="education-map-stage-location">Madrid</span></button></li>
           </ol>
         </div>
         <div class="education-person-card">
@@ -1611,9 +1686,10 @@ Actualmente trabajando en MOEVE Trading, S.A.U., en prácticas de desarrollo de 
         title: "Educación Primaria y Secundaria",
         meta: "Santa Joaquina de Vedruna FEC · Madrid · fechas no especificadas",
         description: "Educación Primaria y Secundaria en Madrid. Las fechas específicas no aparecen en la información disponible.",
-        location: "Madrid, España · vista regional ampliada; sin dirección exacta.",
+        location: "Madrid, España · localidad general; el punto no señala una dirección.",
+        mapDescription: "Mapa geográfico centrado en Madrid, España. El punto indica la localidad general, no una dirección exacta.",
         mapRegion: "Madrid, España",
-        mapViewBox: [240, 52, 240, 120],
+        mapViewBox: [316.629, 81.196, 72, 36],
         person: "Figura simbólica con camiseta informal y mochila; no representa ropa real.",
         growth: ".68"
       },
@@ -1621,9 +1697,10 @@ Actualmente trabajando en MOEVE Trading, S.A.U., en prácticas de desarrollo de 
         title: "Panhandle High School",
         meta: "Texas, Estados Unidos · septiembre de 2019 – junio de 2020",
         description: "Etapa de estudios en Panhandle High School, en Texas, Estados Unidos.",
-        location: "Texas, Estados Unidos · vista regional ampliada; sin dirección exacta.",
+        location: "Texas, Estados Unidos · estado resaltado; no se indica la dirección exacta del centro.",
+        mapDescription: "Mapa geográfico centrado en Texas, Estados Unidos. El estado está resaltado; no se muestra la dirección ni el punto exacto del centro.",
         mapRegion: "Texas, Estados Unidos",
-        mapViewBox: [80, 98, 240, 120],
+        mapViewBox: [123.8, 99.7, 72, 36],
         person: "Figura simbólica con chaqueta y bandolera de viaje; no representa ropa real.",
         growth: ".76"
       },
@@ -1631,9 +1708,10 @@ Actualmente trabajando en MOEVE Trading, S.A.U., en prácticas de desarrollo de 
         title: "Vermont Academy en el Liceo Europeo",
         meta: "Liceo Europeo · Madrid · noviembre de 2021 – junio de 2022",
         description: "Vermont Academy en el Liceo Europeo, Madrid.",
-        location: "Madrid, España · vista regional ampliada; sin dirección exacta.",
+        location: "Madrid, España · localidad general; el punto no señala una dirección.",
+        mapDescription: "Mapa geográfico centrado en Madrid, España. El punto indica la localidad general, no una dirección exacta.",
         mapRegion: "Madrid, España",
-        mapViewBox: [240, 52, 240, 120],
+        mapViewBox: [316.629, 81.196, 72, 36],
         person: "Figura simbólica con jersey de ribetes académicos; no representa ropa real.",
         growth: ".84"
       },
@@ -1641,9 +1719,10 @@ Actualmente trabajando en MOEVE Trading, S.A.U., en prácticas de desarrollo de 
         title: "Centro Aero-Formación NELSO",
         meta: "Madrid · junio – septiembre de 2022 · formación de 200 horas",
         description: "Formación de 200 horas en Centro Aero-Formación NELSO, Madrid.",
-        location: "Madrid, España · vista regional ampliada; sin dirección exacta.",
+        location: "Madrid, España · localidad general; el punto no señala una dirección.",
+        mapDescription: "Mapa geográfico centrado en Madrid, España. El punto indica la localidad general, no una dirección exacta.",
         mapRegion: "Madrid, España",
-        mapViewBox: [240, 52, 240, 120],
+        mapViewBox: [316.629, 81.196, 72, 36],
         person: "Figura simbólica con chaqueta técnica ilustrativa, no es un uniforme real.",
         growth: ".92"
       },
@@ -1651,9 +1730,10 @@ Actualmente trabajando en MOEVE Trading, S.A.U., en prácticas de desarrollo de 
         title: "Doble grado en Digital Business con Data Science",
         meta: "ESIC University · Madrid · septiembre de 2022 – actualidad",
         description: "Doble grado en Digital Business con Data Science en ESIC University, Madrid.",
-        location: "Madrid, España · vista regional ampliada; sin dirección exacta.",
+        location: "Madrid, España · localidad general; el punto no señala una dirección.",
+        mapDescription: "Mapa geográfico centrado en Madrid, España. El punto indica la localidad general, no una dirección exacta.",
         mapRegion: "Madrid, España",
-        mapViewBox: [240, 52, 240, 120],
+        mapViewBox: [316.629, 81.196, 72, 36],
         person: "Figura simbólica con americana y camisa; no representa ropa real.",
         growth: "1"
       }
@@ -1667,6 +1747,9 @@ Actualmente trabajando en MOEVE Trading, S.A.U., en prácticas de desarrollo de 
       const stageDescription = document.getElementById("educationStageDescription");
       const mapNote = document.getElementById("educationMapNote");
       const mapDescription = document.getElementById("educationMapDescription");
+      const mapLocationTitle = document.getElementById("educationMapLocation");
+      const mapStepLabel = document.getElementById("educationMapStep");
+      const routeCurrent = document.getElementById("educationRouteCurrent");
       const educationMap = educationExplorer.querySelector(".education-map");
       const personDescription = document.getElementById("educationPersonDescription");
       const figure = document.getElementById("journeyFigure");
@@ -1714,7 +1797,11 @@ Actualmente trabajando en MOEVE Trading, S.A.U., en prácticas de desarrollo de 
         stageMeta.textContent = stage.meta;
         stageDescription.textContent = stage.description;
         mapNote.textContent = stage.location;
-        mapDescription.textContent = `Mapa esquemático, no a escala. Vista regional ampliada para ${stage.mapRegion}; no representa una dirección exacta.`;
+        mapDescription.textContent = stage.mapDescription;
+        mapLocationTitle.textContent = stage.mapRegion;
+        const stageLabel = `ETAPA ${String(index + 1).padStart(2, "0")} / ${String(educationStages.length).padStart(2, "0")}`;
+        mapStepLabel.textContent = stageLabel;
+        routeCurrent.textContent = stageLabel;
         focusEducationMap(stage.mapViewBox);
         personDescription.textContent = stage.person;
         stageOutput.textContent = `${index + 1} / ${educationStages.length}`;
