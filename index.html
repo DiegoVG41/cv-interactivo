@@ -213,7 +213,7 @@
       z-index: 1;
       display: grid;
       flex: 1;
-      grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       align-items: center;
       gap: 28px;
     }
@@ -717,7 +717,7 @@
     .scroll-context-icon { font-size: 1rem; }
     @media (max-width: 760px) {
       .hero-layout { grid-template-columns: 1fr; }
-      .hero-video { width: min(100%, 560px); }
+      .hero-video { width: min(calc(100vw - 28px), 600px); justify-self: center; }
       .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .video-shell { min-height: 180px; }
       .profile-story { max-width: 100%; }
